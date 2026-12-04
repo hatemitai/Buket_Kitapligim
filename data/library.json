@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-04T21:56:52.488Z",
+  "updatedAt": "2026-12-04T21:57:03.645Z",
   "books": [
     {
       "id": "seed-001",
@@ -1078,7 +1078,7 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Şükrü Erbaş’ın şiirsel dünyasında insanın yalnızlığı, kayıpları, sevgi arayışı ve başkalarıyla kurduğu bağlar öne çıkar. Eser, acıya insanın yakınlığıyla temas eden bir duyarlılık taşır.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
       "source": "gorsel",
