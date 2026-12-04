@@ -1,7 +1,25 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-04T00:00:00Z",
+  "updatedAt": "2026-12-04T21:18:51.199Z",
   "books": [
+    {
+      "id": "83356aa7-d238-4c96-ba39-351cf210daaf",
+      "title": "Son Koloni",
+      "author": "Kenan BIYIKLI",
+      "isbn": "",
+      "series": "",
+      "volume": "",
+      "status": "wishlist",
+      "copies": 1,
+      "format": "basılı",
+      "shelf": "",
+      "notes": "",
+      "publisher": "",
+      "addedAt": "2026-12-04T21:18:48.708Z",
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/83356aa7-d238-4c96-ba39-351cf210daaf-1796419128761.webp"
+    },
     {
       "id": "seed-001",
       "title": "Böğürtlen Mucizesi",
