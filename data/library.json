@@ -1,7 +1,26 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-04T22:26:58.209Z",
+  "updatedAt": "2026-12-04T22:33:47.286Z",
   "books": [
+    {
+      "id": "dc712c40-0668-404d-82c2-fdf4462719be",
+      "title": "Insanciklar",
+      "author": "Fyodor Dostoyevski",
+      "isbn": "",
+      "series": "",
+      "volume": "",
+      "status": "wishlist",
+      "copies": 1,
+      "format": "basılı",
+      "shelf": "",
+      "notes": "",
+      "description": "",
+      "publisher": "Toker Yayinlari",
+      "addedAt": "2026-12-04T22:33:45.132Z",
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/dc712c40-0668-404d-82c2-fdf4462719be-1796423625168.webp"
+    },
     {
       "id": "d6e3d679-f64a-4a23-accf-01ca37a2e934",
       "title": "Bülbül",
