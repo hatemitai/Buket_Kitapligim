@@ -1,0 +1,145 @@
+# Tai_Soft Kitaplığım v2.2 — Kameradan / Galeriden Başlık ve Yazar Otomatik Doldurma
+
+Bu proje **Supabase olmadan**, GitHub Pages üzerinde yayınlanan ve GitHub fine-grained token ile yalnızca yöneticinin değiştirebildiği kitaplık uygulamasıdır. Ziyaretçiler yalnızca görüntüler.
+
+### v2.2'de değişenler
+
+- Kamera veya galeri kapak görüntüsü seçilince tanıma **otomatik** başlar; ayrıca OCR düğmesi yoktur.
+- Kapaktaki yazıların **satır konumu ve yazı boyutu** hesaba katılır; başlık ve yazarın karışması azaltılır.
+- Düşük kalite görüntüler için kontrast yükseltilmiş **ikinci OCR geçişi** kullanılır; Türkçe/İngilizce metinler desteklenir.
+- Önce mevcut kitaplık, sonra gerekli durumlarda **Open Library ve Google Books** karşılaştırması yapılır. Kataloglara resim yüklenmez; yalnızca OCR ile çıkarılan başlık/ISBN sorguları gider.
+- **Kitap Adı** ve **Yazar** alanları doğrudan doldurulur. Yazar tespit edilemezse uyarı verilir ve elle tamamlanmadan kaydetmeye izin verilmez.
+- Aynı serinin farklı ciltleri karıştırılmaz; okunmayan cilt otomatik uydurulmaz.
+- Yeni fotoğraf seçildiğinde bir önceki fotoğraftan otomatik yazılan alanlar temizlenir; kullanıcının elle yaptığı değişiklikler korunur.
+- GitHub'a yüklenen kapak görsellerinin dosya uzantısı artık gerçek resim biçimiyle eşleşir.
+
+**Önemli:** İki alanı doldurmaya çalışmak, her fotoğrafta %100 doğru sonucu garanti etmek değildir. Kaydetmeden önce kontrol edin. GitHub Pages, bilgisayar/telefon tarayıcısı ve internet gereksinimleri aşağıda açıklanmıştır.
+
+---
+
+
+**Güncelleme:** 04.12.2026  
+**Platformlar:** Windows / Android / iPhone (PWA)  
+**Veri kaynağı:** GitHub deposundaki `data/library.json`  
+**Sunucu/veritabanı:** GitHub Pages + GitHub REST API; Supabase yok, SQL dosyası yok.
+
+## Yeni özellikler
+
+- **Paylaşılan kitaplık:** Ziyaretçiler oturum açmadan **yalnızca Kitaplığım** ekranını görüntüler, kitaplarda arama/filtreleme yapabilir. Ziyaretçiye ekleme, düzenleme, silme, sıfırlama ve veri içe aktarma düğmeleri gösterilmez.
+- **Yönetici yetkisi GitHub üzerinden:** Yönetici GitHub'da oluşturduğu, yalnızca ilgili depoya kısıtlı, **Fine-grained personal access token** ile giriş yapar. Giriş sırasında GitHub API üzerinden hesap adı ve depo yazma yetkisi doğrulanır. Yazma işlemini GitHub'ın kendi yetki denetimi korur.
+- **Kapak görselinden otomatik doldurma:** Kitap Ekle → Kitap Adı alanındaki **Telefon Kamerasıyla Çek** veya **Galeriden / Bilgisayardan Seç**. Tesseract.js ile cihazda Türkçe/İngilizce OCR, mevcut katalog eşleştirmesi ve gerektiğinde Open Library + Google Books başlık/ISBN sorgusu. Kitap adı, yazar, ISBN, yayınevi ve tanınırsa seri/cilt önerileri doldurulur; yönetici her alanı değiştirebilir.
+- **Kapak dosyasını da GitHub'a kaydetme:** Seçilen görsel, desteklenen tarayıcılarda küçük WebP'ye, diğerlerinde JPEG/PNG'ye dönüştürülerek `assets/covers/custom/` klasörüne yüklenir. Kitap verisi `data/library.json` içine ayrı bir commit ile yazılır. Yükleme başarısızsa yeni kitap kaydı gönderilmez. İki commit arasında hata oluşursa kullanılmayan kapak dosyası kalabilir.
+- **Ortak katalog:** Yönetici değişiklikleri GitHub'a kaydettiğinde GitHub Actions siteyi tekrar yayınlar. Diğer cihazlar/ziyaretçiler, yeni yayınlanan verileri sonraki açışlarında görür. Gerçek zamanlı işbirliği değildir; yayınlama gecikmesi olabilir.
+- **SHA çakışma kontrolü:** İki ayrı yönetim oturumu aynı katalog sürümünü değiştirmeye çalışırsa ikinci kayıt reddedilir; GitHub'daki en güncel katalog üzerinden yeniden işlem yapılmalıdır.
+- **Eski özellikler korundu:** Türkçe karakterle arama, ISBN doğrulama, barkod tarama (tarayıcıya bağlı), seri ve mükerrer kitap uyarısı, JSON/CSV aktarım, 57 başlangıç kitabı, PWA yükleme ve açık/koyu tema.
+
+## 1. GitHub Pages kurulumu
+
+1. GitHub'da **public** `taisoft-kitapligim` deposu oluşturun. Ücretsiz planlarda GitHub Pages barındırma koşulları GitHub politikalarına bağlıdır.
+2. ZIP içindeki `TaiSoft_Kitapligim_GitHub/` klasörünün **içeriğini** `main` dalına ekleyin. Özellikle `index.html`, `assets/`, `data/library.json`, `.github/workflows/deploy.yml` ve `sw.js` bulunmalıdır.
+3. **Settings → Pages → Build and deployment → Source → GitHub Actions** seçin.
+4. **Actions** sekmesinde `GitHub Pages - Tai_Soft Kitapligim` iş akışının başarıyla tamamlandığını doğrulayın.
+5. Varsayılan site adresi: `https://GITHUB_KULLANICI_ADINIZ.github.io/taisoft-kitapligim/`.
+6. GitHub Pages üzerinde, depo hesabı/isim ve sayfa yolundan otomatik algılama vardır. **Özel alan adı**, **kurum/organizasyon** hesabı veya farklı depo için `assets/config.js` dosyasındaki `owner`, `repo`, `branch`, `adminGithubUsername` alanlarını doldurun. `adminGithubUsername` boş bırakılırsa yönetici hesabı depo sahibi kullanıcı adı kabul edilir.
+
+## 2. GitHub yönetici girişi — SQL/Supabase olmadan
+
+GitHub sayfalarında şifre saklayan bir sunucu bulunmadığından **doğrudan standart OAuth ile tek tıkla “GitHub Girişi”** sağlanmaz. Bu proje, GitHub'ın **Fine-grained personal access token** modeli ile **token kullanılarak yetkilendirme** yapar. Token bir GitHub şifresi değildir; kapsamı ve süresi sınırlı ayrı bir erişim anahtarıdır.
+
+1. Kendi GitHub hesabınızla **https://github.com/settings/personal-access-tokens/new** sayfasını açın.
+2. Token için açıklayıcı bir ad verin, kısa bir sona erme tarihi belirleyin.
+3. **Resource owner:** Depoyu barındıran GitHub hesap/organizasyonunu seçin.
+4. **Repository access:** `Only select repositories` → yalnızca `taisoft-kitapligim`.
+5. **Repository permissions:** `Contents → Read and write` (Metadata: read genelde otomatik gelir). **Administration, Actions, Workflows, Secrets** yetkileri **gerekmez**.
+6. Token'ı oluşturup kopyalayın; uygulamada **GitHub Yönetici Girişi** penceresine yapıştırın → **GitHub ile Yetkilendir**.
+7. Uygulama, token ile `GET /user`, `GET /repos/{owner}/{repo}` ve katalog okuması yaparak GitHub kullanıcı adını ve depo erişim yetkisini kontrol eder. Kaydetme işlemi `PUT /repos/{owner}/{repo}/contents/...` üzerinden yapılır.
+8. **Çıkış** düğmesine basıldığında token uygulama değişkeninden temizlenir. Sayfa kapatılır veya yenilenirse tekrar giriş gerekir. Token localStorage/cookie/HTML/repo içine yazılmaz. Tarayıcı uzantıları, cihaz güvenliği ve üçüncü taraf JavaScript güvenliği yine önemlidir.
+
+**Dikkat:** Fine-grained token'ı GitHub'da yalnızca gerekli repo ile kısıtlayın. Token ekran görüntüsü, ZIP veya GitHub kaynak dosyalarına asla yapıştırmayın. Çalınırsa GitHub → Settings → Developer settings → Personal access tokens üzerinden iptal edin. GitHub'ın kendi yetkileri nedeniyle sadece arayüz düğmelerinin gizlenmesine güvenilmiyor.
+
+### Yönetici ve ziyaretçi davranışı
+
+| Özellik | Yönetici | Paylaşılan ziyaretçi |
+|---|---|---|
+| Kitaplığım ve arama | Evet | **Evet** |
+| Kitap ekleme / düzenleme / silme | **Evet (GitHub onaylı)** | Hayır |
+| Kapak OCR ve görsel yükleme | **Evet** | Hayır |
+| Satın Alma Kontrolü / Alacaklarım / Yönetim | Evet | Hayır |
+| JSON/CSV dışa/içe aktarma, sıfırlama | Evet | Hayır |
+| PWA olarak cihaza yükleme | Evet | Evet |
+
+**Not:** “Yalnızca görüntüleme”, **veri gizliliği değil düzenleme yetkisi** anlamına gelir. GitHub Pages ve public depo herkese açıktır. `data/library.json` içindeki başlık, ISBN, raf, not, ödünç verilen kişi gibi alanlar kaynak kodunu açan herkes tarafından okunabilir. **Gizli kişisel bilgileri bu dosyalara yazmayın.** Yalnızca davetlilerin okuyabildiği özel kitaplık istenirse GitHub Pages tek başına yeterli olmaz; ek kimlik doğrulamalı sunucu veya özel barındırma gerekir.
+
+## 3. Telefon kamerasından ve galeriden kitap adı + yazar doldurma (v2.2)
+
+1. GitHub yöneticisi olarak giriş yapın → **Yeni Kitap Ekle** penceresini açın.
+2. **Kitap Adı** bölümündeki **📷 Telefon Kamerasıyla Çek** düğmesine dokunun. Telefonun arka kamerasıyla kitabın **ön kapağını** net çekin. Tarayıcınız dosya/kamera seçimi sunarsa kamerayı seçin. Alternatif olarak **Galeriden / Bilgisayardan Seç**'i kullanın.
+3. **Çekim/seçim tamamlanınca** işlem ayrıca butona basmadan başlar: Tesseract.js (Türkçe/İngilizce) kapak yazılarını cihaz üzerinde okur; görüntüdeki metin konumlarını, boyutlarını ve seri numaralarını dikkate alır; mevcut 57 kitapla eşleştirir. Uygun başlıklarda Open Library ve Google Books kataloglarını çapraz kontrol eder. Görsel dış servislerle paylaşılmaz; sadece çıkarılan başlık veya ISBN katalog servisine gönderilebilir.
+4. Yazıların kapaktaki konumu ve yüksekliği analiz edilir. Kitap adı **Kitap Adı** alanına, yazar **Yazar** alanına ayrı ayrı otomatik aktarılır. ISBN, yayınevi ve seri/cilt bilgileri de doğrulanabildiklerinde tamamlanır. Yeşil kenarlı alanlar otomatik dolan alanlardır. Birden fazla olası cilt varsa uygulama cilt uydurmaz; seri adı ve yazar önerir, cilt uyarısı gösterir. Kapak tanınmazsa alanları elle doldurabilirsiniz.
+5. Mükerrer kitap uyarısını ve tüm alanların doğruluğunu kontrol edip **Kaydet**'e basın. GitHub API yazma yetkisi yalnızca yönetici girişinde vardır.
+
+Artık ayrıca **Görüntüden Bilgileri Tanı**, **Tanınan Metin** veya **Bu metinle kitap kataloğunda ara** düğmeleri/alanları yoktur. Bir fotoğraf seçildiği anda tanıma ve otomatik doldurma yapılır. İşlem devam ederken Kaydet geçici olarak devre dışıdır.
+
+**Doğruluk sınırları:** Hiçbir OCR yöntemi her kitap fotoğrafından **%100 eksiksiz ve hatasız** başlık/yazar çıkaramaz. Kitap sırtı, kapak üstündeki süslü yazılar, düşük çözünürlük, bulanıklık ve ışıma hatalara neden olabilir. Bu sürüm eksik yazarı uyarır ve kaydedilmesine izin vermez, ancak otomatik doldurulmuş metni yönetici yine de kontrol etmelidir. OCR dil dosyalarının ilk indirilmesi ve kitap kataloglarına sorgu için internet gerekir. Özellikle ISBN genellikle *arka kapakta* bulunduğundan yalnızca ön kapak fotoğrafından ISBN elde edilemeyebilir. iPhone'da dosya seçicisi HEIC dosyası döndürür ve tarayıcı bunu JPEG'e dönüştürmezse, JPG/PNG olarak paylaşmanız gerekir. İlk kullanımda internet gereklidir; doğrudan kamera seçeneğinin davranışı telefonun tarayıcısına bağlıdır.
+
+## 4. Mevcut v1.0 verileri
+
+v1.0 uygulaması kitapları cihazın **localStorage** alanında tutuyordu. v2.2 yalnızca **GitHub üzerindeki paylaşılan JSON**'u değiştirir. v1.0'da 57 başlangıç kitabı dışında kendi eklediğiniz kayıtlar varsa:
+
+1. Eski v1.0 uygulamasından **JSON yedeği** indirin.
+2. v2.2 uygulamasına yönetici olarak giriş yapın.
+3. **Yedekle ve Aktar → JSON/CSV İçe Aktar** ile bu dosyayı ekleyin.
+4. Mükerrer kayıtlar atlanır. Kitaplık GitHub'da güncellenir.
+
+v1.0 localStorage otomatik olarak GitHub'a gönderilmez; böylece istemeden farklı cihazlardaki kişisel veriler yayınlanmaz.
+
+## 5. Windows / Android / iPhone kurulumu
+
+- **Windows 10/11:** Chrome/Edge ile GitHub Pages URL'sini açın → menü → Uygulamayı yükle.
+- **Android:** Chrome ile siteyi açın → menü → Uygulamayı yükle / Ana ekrana ekle.
+- **iPhone:** Safari ile siteyi açın → Paylaş → Ana Ekrana Ekle.
+
+Bu bir PWA'dır; `.exe`, `.apk`, `.ipa` dosyası değildir. iOS/Android tarayıcılarının kamera, dosya seçimi, Service Worker ve OCR desteği sürümlere göre değişebilir.
+
+## 6. Dosya yapısı
+
+```text
+index.html                      Sayfa, yönetici oturumu, kamera ile otomatik formu
+assets/config.js                GitHub repo/yönetici adı — ASLA gizli anahtar içermez
+assets/github-store.js          GitHub login / SHA / commit / kapak yükleme
+assets/cover-ocr.js             Türkçe/İngilizce OCR + metin geometrisi, yazar tespiti, seri denetimi, Open Library/Google Books doğrulaması
+assets/app.js                   Uygulama arayüzü ve yönetici denetimleri
+assets/logic.js                 ISBN / arama / tekrar kontrolü / veri doğrulama
+assets/seed-data.js             57 kitaplık açılış kataloğu
+assets/covers/seed-*.webp       Başlangıç kapak küçük resimleri
+assets/covers/custom/           Yönetici tarafından eklenecek kapaklar (GitHub API)
+assets/styles.css               Responsive tasarım
+data/library.json               Ortak yayımlanan kitap kataloğu (57 kitap)
+.github/workflows/deploy.yml    Pages Actions dağıtımı
+sw.js                           PWA çevrimdışı önbelleği
+manifest.webmanifest            PWA tanımı
+tests/test-logic.cjs            Temel iş kuralı testleri
+tests/test-v2.cjs               GitHub entegrasyon sözleşmesi / OCR tahmin testleri
+tests/test-v2-1.cjs             Telefon kamerası + direkt form + önbellek testleri
+tests/test-v2-2.cjs             İki alan, OCR satır konumu, katalog doğrulama, seri belirsizliği, eksik yazar testleri
+```
+
+**Hiçbir Supabase SQL şeması, `01_schema_rls.sql`, backend veya erişim anahtarı dosyası gerekmez.**
+
+## 7. Testler ve sınırlamalar
+
+Yerelde klasörün içinde:
+
+```bash
+python -m http.server 8000
+node tests/test-logic.cjs
+node tests/test-v2.cjs
+node tests/test-v2-1.cjs
+node tests/test-v2-2.cjs
+```
+
+Doğrulananlar: 57 kitap kayıt bütünlüğü, ISBN, Unicode/Türkçe eşleştirme, seri algılama, GitHub kullanıcı adı/izin denetimi, GitHub yazma ve eşzamanlı değişiklik çakışması, taklit edilmiş tarayıcı API yanıtlarıyla ziyaretçi/yönetici giriş ve kapak OCR/form/commit akışı. **Gerçek GitHub hesabınızda giriş, gerçek Tesseract CDN/dil dosyası indirmesi ve fiziksel iOS/Android cihazı uçtan uca test edilmemiştir.**
+
+### Lisans ve veri güvenliği
+
+Kod MIT lisanslıdır. Kitap kapağı görselleri ve Tai_Soft marka içeriği ilgili hak sahiplerine aittir. Public GitHub deposuna görselleri yüklemekten önce haklarınızı ve yayın izninizi kontrol edin.
