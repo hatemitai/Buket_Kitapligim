@@ -1,5 +1,5 @@
 /* Tai_Soft Kitaplığım — versioned app-shell offline cache */
-const CACHE='taisoft-kitapligim-v2-3-20261205';
+const CACHE='taisoft-kitapligim-v2-4-20261205';
 const ASSETS=[
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS=[
   './assets/github-store.js',
   './assets/cover-ocr.js',
   './assets/book-details.js',
+  './assets/shop.js',
   './data/library.json',
   './assets/logic.js',
   './assets/seed-data.js',

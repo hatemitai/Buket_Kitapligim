@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const L=window.TaiLogic, G=window.TaiGitHub, OCR=window.TaiCoverOCR, D=window.TaiBookDetails, SEED=window.TAI_SEED_BOOKS || [], KEY='taisoft_kitapligim_v1';
+  const L=window.TaiLogic, G=window.TaiGitHub, OCR=window.TaiCoverOCR, D=window.TaiBookDetails, S=window.TaiShop, SEED=window.TAI_SEED_BOOKS || [], KEY='taisoft_kitapligim_v1';
   const config=G.config(window.TAI_GITHUB_CONFIG||{});
   let token='',authorizedUser='',remoteSha=null,loading=false,working=false,coverFile=null,coverImageURL=null,coverJob=0,coverBusy=false,autoFields={};
   const q=(s,parent=document)=>parent.querySelector(s);
@@ -8,7 +8,7 @@
   const STATUS={owned:'Kitaplığımda',reading:'Okuyorum',finished:'Okudum',loaned:'Ödünç verdim',wishlist:'Alacaklarım'};
   const el={stats:q('#stats'),featured:q('#featuredBooks'),books:q('#libraryBooks'),wish:q('#wishlistBooks'),quick:q('#quickResults'),full:q('#fullResults')};
   let books=[],page='library',editingId=null,defaultAddStatus='owned',installEvent=null,stream=null,scanActive=false,scanRequest=0;
-  let detailBookId=null,detailJob=0,detailAbort=null,detailCandidate=null;const detailCache=new Map();
+  let detailBookId=null,detailJob=0,detailAbort=null,detailCandidate=null,shopOverride=false;const detailCache=new Map();
 
   function escapeHTML(value) {return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function toast(message,bad=false){
@@ -72,10 +72,11 @@
     page=next;
     qa('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+next));
     qa('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===next));
-    const name={home:'Genel Bakış',library:'Kitaplığım',wishlist:'Alacaklarım',check:'Satın Alma Kontrolü'};
+    const name={home:'Genel Bakış',library:'Kitaplığım',wishlist:'Alacaklarım',check:'Satın Alma Kontrolü',shop:'Çevrimiçi Kitap Satın Al'};
     q('#breadcrumb').textContent=name[next]||'Kitaplığım';q('#sidebar').classList.remove('open');
     if(next==='library')renderLibrary(); if(next==='wishlist')renderWishlist();
     if(next==='check'){q('#checkInput').value=q('#quickInput').value;renderCheck(q('#checkInput').value,q('#authorCheckInput').value,el.full);}
+    if(next==='shop')renderShop();
     window.scrollTo({top:0,behavior:'smooth'});
   }
   function statusPill(b){return `<span class="status-pill ${escapeHTML(b.status)}">${STATUS[b.status]||'Kitaplığımda'}</span>`;}
@@ -178,10 +179,56 @@
   function renderWishlist(){
     const list=books.filter(b=>b.status==='wishlist');el.wish.innerHTML=list.map(bookCard).join('');q('#wishlistEmpty').hidden=!!list.length;
   }
-  function renderAll(){renderStats();renderFeatured();renderLibrary();renderWishlist();renderCheck(q('#quickInput').value,'',el.quick);renderCheck(q('#checkInput').value,q('#authorCheckInput').value,el.full);}
+  function renderAll(){renderStats();renderFeatured();renderLibrary();renderWishlist();renderCheck(q('#quickInput').value,'',el.quick);renderCheck(q('#checkInput').value,q('#authorCheckInput').value,el.full);renderShop();}
   function openDialog(id){const d=q('#'+id);if(d&&!d.open)d.showModal();}
   function closeDialog(id){const d=q('#'+id);if(d&&d.open)d.close();if(id==='scanDialog')stopScan();}
 
+  function getShopInput(){return {title:q('#shopTitle').value.trim(),author:q('#shopAuthor').value.trim(),isbn:q('#shopIsbn').value.trim()};}
+  function updateShopInput({title='',author='',isbn=''}={}){
+    q('#shopTitle').value=title;q('#shopAuthor').value=author;q('#shopIsbn').value=isbn;
+    shopOverride=false;q('#shopOverride').checked=false;
+    setPage('shop');renderShop();q('#shopTitle').focus();
+  }
+  function renderShop(){
+    const list=q('#shopWishlist');if(!list)return;
+    const picks=books.filter(b=>b.status==='wishlist').sort((a,b)=>String(b.addedAt).localeCompare(String(a.addedAt)));
+    list.innerHTML=picks.length?picks.map(b=>`<div class="shop-wish-item">
+      <div class="shop-wish-cover">${b.cover?`<img src="./${escapeHTML(b.cover)}" alt="${escapeHTML(b.title)} kitap kapağı" loading="lazy">`:'📖'}</div>
+      <div class="shop-wish-info"><strong>${escapeHTML(b.title)}</strong><span>${escapeHTML(b.author||'Yazar belirtilmedi')}</span></div>
+      <div class="shop-wish-actions"><button class="btn outline" type="button" data-shop-book="${escapeHTML(b.id)}">🛍 Mağazada Ara</button><button class="btn subtle" type="button" data-shop-received="${escapeHTML(b.id)}">✓ Teslim Aldım</button></div>
+    </div>`).join(''):'<p class="shop-empty-wish">Alacaklarım listesi boş. Kitap eklerken durumunu “Alacaklarım” olarak seçebilirsiniz.</p>';
+    const book=getShopInput(),term=S.bookQuery(book),warning=q('#shopWarning'),stores=q('#shopStores');
+    const comparison=S.compare(books,book,L),conflict=comparison.owned;
+    q('#shopOverrideWrap').hidden=!conflict;
+    const m=comparison.matches[0];
+    let cls='neutral',title='Aramaya hazır',message='Kitap adı, yazar veya ISBN girin; mevcut kitaplığınızdaki eşleşmeleri önce kontrol edelim.';
+    if(comparison.kind==='owned'){
+      cls='danger';title='⚠ BU KİTAP ZATEN KİTAPLIĞINDA!';
+      message=`${conflict.book.title} — ${conflict.book.author||'Yazar belirtilmedi'} (${STATUS[conflict.book.status]||'Kayıtlı'}, ${conflict.book.copies||1} adet). Aynı kitabı tekrar almamak için kontrol edin.`;
+    } else if(comparison.kind==='wishlist'){
+      cls='warn';title='♡ BU KİTAP ALACAKLARIM LİSTENDE';message=`${m.book.title} — Henüz kitaplığına alınmış olarak işaretlenmemiş.`;
+    } else if(comparison.kind==='similar'){
+      cls='warn';title='⚠ BENZER KİTAP VEYA SERİ BULUNDU';message=`${m.book.title} — ${m.book.author||'Yazar belirtilmedi'}. Yazar, cilt ve ISBN bilgilerini karşılaştırın.`;
+    } else if(term){
+      cls='ok';title='✓ KİTAPLIKTA KESİN EŞLEŞME YOK';message='Bu sorgu için birebir kayıt görünmüyor. Eksik kayıtlar veya farklı baskılar olabilir.';
+    }
+    warning.className='shop-warning '+cls;
+    warning.innerHTML=`<strong>${escapeHTML(title)}</strong><p>${escapeHTML(message)}</p>`;
+    const blocked=!!conflict&&!shopOverride;
+    stores.innerHTML=S.STORES.map(shop=>{
+      const safeUrl=term?S.storeURL(shop.id,book):'';
+      const action=blocked?'<button type="button" class="btn outline" disabled>Önce uyarıyı onayla</button>':(term?`<a class="btn outline" target="_blank" rel="noopener noreferrer" href="${escapeHTML(safeUrl)}">Mağazada Ara ↗</a>`:'<button type="button" class="btn outline" disabled>Kitap seçin</button>');
+      return `<article class="shop-store"><div class="shop-store-icon" aria-hidden="true">${shop.icon}</div><strong>${escapeHTML(shop.name)}</strong><small>${escapeHTML(shop.tagline)}</small>${action}</article>`;
+    }).join('');
+  }
+  async function markReceived(id){
+    if(!requireAdmin())return;
+    const item=books.find(b=>b.id===id && b.status==='wishlist');
+    if(!item)return;
+    if(!confirm(`“${item.title}” kitabını teslim aldınız mı?\n\nOnaylarsanız Alacaklarım listesinden kaldırılır ve Kitaplığımda durumuna geçirilir.`))return;
+    const next=books.map(b=>b.id===id?L.sanitizeBook({...b,status:'owned'}):b);
+    await publish(next,'Kitap teslim alındı olarak işaretlendi.');
+  }
   function shopLinks(qText){
     const query=encodeURIComponent(qText);
     return `<a href="https://www.google.com/search?q=${encodeURIComponent('site:kitapyurdu.com '+qText)}" target="_blank" rel="noopener noreferrer">Kitapyurdu'nda ara ↗</a><a href="https://www.google.com/search?q=${encodeURIComponent('site:dr.com.tr '+qText)}" target="_blank" rel="noopener noreferrer">D&R'da ara ↗</a>`;
@@ -211,6 +258,7 @@
       links.innerHTML=`Çevrimiçi arama: ${shopLinks(`${query} ${author||''}`)}`;
       links.querySelectorAll('a').forEach(a=>{a.style.marginRight='18px';a.style.color='#159f8b';a.style.fontWeight='800';});
       actions.append(links);
+      const navigate=document.createElement('button');navigate.type='button';navigate.className='btn outline';navigate.dataset.shopFromCheck='1';navigate.textContent='🛍 Tüm kitapçıları karşılaştır';navigate.style.marginTop='12px';actions.append(navigate);
     }
   }
   function openBook(b=null,wish=false){
@@ -471,6 +519,7 @@
     q('#detailsDialog').addEventListener('close',closeDetails);
     q('#detailEditBtn').addEventListener('click',()=>{const id=detailBookId;closeDialog('detailsDialog');if(requireAdmin()){const b=books.find(x=>x.id===id);if(b)openBook(b);}});
     q('#detailSaveDescription').addEventListener('click',saveDetailDescription);
+    q('#detailShopBtn').addEventListener('click',()=>{if(!requireAdmin())return;const b=books.find(x=>x.id===detailBookId);if(!b)return;closeDialog('detailsDialog');updateShopInput(b);});
     q('#descriptionFetchBtn').addEventListener('click',fetchDescriptionForForm);
     q('#scanDialog').addEventListener('close',stopScan);
     q('#menuBtn').addEventListener('click',()=>q('#sidebar').classList.toggle('open'));
@@ -478,6 +527,10 @@
     q('#installNav').addEventListener('click',install);
     q('#installPromptBtn').addEventListener('click',install);
     q('#wishAddBtn').addEventListener('click',()=>openBook(null,true));
+    ['shopTitle','shopAuthor','shopIsbn'].forEach(id=>q('#'+id).addEventListener('input',()=>{shopOverride=false;q('#shopOverride').checked=false;renderShop();}));
+    q('#shopCheckBtn').addEventListener('click',renderShop);
+    q('#shopResetBtn').addEventListener('click',()=>updateShopInput());
+    q('#shopOverride').addEventListener('change',e=>{shopOverride=!!e.target.checked;renderShop();});
     q('#librarySearch').addEventListener('input',renderLibrary);
     q('#libraryFilter').addEventListener('change',renderLibrary);
     q('#librarySort').addEventListener('change',renderLibrary);
@@ -497,6 +550,9 @@
     q('#shareBtn').addEventListener('click',share);
     ['titleField','authorField','isbnField','seriesField','volumeField','publisherField'].forEach(id=>q('#'+id).addEventListener('input',e=>{e.target.classList.remove('is-autofilled');duplicateHint();}));
     document.addEventListener('click',e=>{
+      const fromShop=e.target.closest('[data-shop-book]');if(fromShop){if(!requireAdmin())return;const b=books.find(x=>x.id===fromShop.dataset.shopBook);if(b)updateShopInput(b);return;}
+      const received=e.target.closest('[data-shop-received]');if(received){markReceived(received.dataset.shopReceived);return;}
+      const shopFromCheck=e.target.closest('[data-shop-from-check]');if(shopFromCheck){if(requireAdmin())updateShopInput({title:q('#checkInput').value,author:q('#authorCheckInput').value});return;}
       const detail=e.target.closest('[data-detail]');if(detail){const b=books.find(x=>x.id===detail.dataset.detail);if(b)openDetails(b);return;}
       const edit=e.target.closest('[data-edit]');if(edit){if(!requireAdmin())return;const b=books.find(b=>b.id===edit.dataset.edit);if(b)openBook(b);return;}
       const remove=e.target.closest('[data-remove]');if(remove && requireAdmin())removeBook(remove.dataset.remove);

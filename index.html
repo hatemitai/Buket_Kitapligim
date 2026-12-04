@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0d172b">
-  <meta name="description" content="Tai_Soft Kitaplığım — kitap kapağına dokunup durum, notlar ve kitap konusu açıklamasını görüntüleyin.">
+  <meta name="description" content="Tai_Soft Kitaplığım — kitaplığını yönet, mükerrer satın alımları önle ve çevrimiçi kitap mağazalarında ara.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Kitaplığım">
@@ -19,6 +19,7 @@
   <script src="./assets/github-store.js" defer></script>
   <script src="./assets/cover-ocr.js" defer></script>
   <script src="./assets/book-details.js" defer></script>
+  <script src="./assets/shop.js" defer></script>
   <script src="./assets/app.js" defer></script>
 </head>
 <body>
@@ -26,7 +27,7 @@
     <aside class="sidebar" id="sidebar">
       <div class="brand">
         <img src="./assets/tai-soft-logo.png" alt="TaiSoft logosu" width="54" height="54">
-        <div><strong>Tai_Soft</strong><small>Kitaplığım · v2.3</small></div>
+        <div><strong>Tai_Soft</strong><small>Kitaplığım · v2.4</small></div>
       </div>
       <div class="nav-label">MENÜ</div>
       <nav aria-label="Ana menü" id="mainNav">
@@ -34,6 +35,7 @@
         <button class="nav-item" data-page="library"><span>▤</span> Kitaplığım</button>
         <button class="nav-item" data-page="wishlist" data-admin-only><span>♡</span> Alacaklarım</button>
         <button class="nav-item" data-page="check" data-admin-only><span>◎</span> Satın Alma Kontrolü</button>
+        <button class="nav-item" data-page="shop" data-admin-only><span>🛍</span> Çevrimiçi Kitap Al</button>
       </nav>
       <div class="nav-label section-gap">UYGULAMA</div>
       <nav aria-label="Veri işlemleri">
@@ -80,10 +82,28 @@
         </section>
         <section id="page-wishlist" class="page"><div class="page-title"><div><div class="section-kicker">OKUMA LİSTESİ</div><h1>Alacaklarım</h1><p>Satın almayı düşündüğün kitaplar burada. Alırken kitaplığını kontrol etmeyi unutma.</p></div><button class="btn primary" id="wishAddBtn" data-admin-only>＋ Listeye Ekle</button></div><div class="books-grid" id="wishlistBooks"></div><div class="no-results" id="wishlistEmpty" hidden><div>♡</div><h3>Henüz alınacak kitap yok.</h3><p>Almayı düşündüğün kitapları bu listeye ekleyebilirsin.</p></div></section>
         <section id="page-check" class="page"><div class="page-title"><div><div class="section-kicker">MÜKERRER ALIMI ÖNLE</div><h1>Satın Alma Kontrolü</h1><p>Satın almadan hemen önce kitap adını veya ISBN numarasını sorgula.</p></div></div><div class="checker-panel"><div class="checker-icon">◎</div><h2>Kitaplığınla karşılaştır</h2><p>Kitap adı, yazar veya ISBN ile arama yap. Eşleşen kitaplarda sahiplik durumunu gösterelim.</p><label for="checkInput">Kitap adı veya ISBN</label><div class="search-field large"><span class="glass">⌕</span><input id="checkInput" type="search" placeholder="Satranç, 978..." autocomplete="off"></div><label for="authorCheckInput">Yazar <span>(isteğe bağlı)</span></label><input id="authorCheckInput" class="form-input" type="text" placeholder="Örn. Stefan Zweig"><div class="check-actions"><button class="btn primary" id="fullCheckBtn">Kitaplığı Kontrol Et</button><button class="btn outline" id="scanBtn">▣ ISBN Barkod Tara</button></div><div id="fullResults" aria-live="polite"></div></div></section>
+        <section id="page-shop" class="page" data-admin-only>
+          <div class="page-title"><div><div class="section-kicker">ALMADAN ÖNCE KONTROL ET</div><h1>Çevrimiçi Kitap Satın Al</h1><p>Kitabı ara, kitaplığında olup olmadığını kontrol et ve seçtiğin kitapçıda fiyat, stok ve baskı seçeneklerine bak.</p></div></div>
+          <div class="shop-panel">
+            <div class="shop-panel-top"><span class="shop-step">01 / KİTABINI BUL</span><span class="shop-note">Ödeme ve sipariş mağazanın kendi sitesinde yapılır.</span></div>
+            <div class="shop-search-fields">
+              <div><label for="shopTitle">Kitap Adı</label><input class="form-input" id="shopTitle" type="search" placeholder="Örn. Sessiz Hasta" maxlength="240" autocomplete="off"></div>
+              <div><label for="shopAuthor">Yazar (önerilir)</label><input class="form-input" id="shopAuthor" type="text" placeholder="Örn. Alex Michaelides" maxlength="180" autocomplete="off"></div>
+              <div><label for="shopIsbn">ISBN (varsa)</label><input class="form-input" id="shopIsbn" type="text" placeholder="978..." maxlength="20" inputmode="text"></div>
+            </div>
+            <div class="shop-lookup-actions"><button class="btn primary" id="shopCheckBtn">✓ Kitaplığımda Kontrol Et</button><button class="btn outline" id="shopResetBtn">Temizle</button></div>
+            <div id="shopWarning" class="shop-warning" aria-live="polite"></div>
+            <div id="shopOverrideWrap" class="shop-override" hidden><label><input id="shopOverride" type="checkbox"> <span>Bu eser kitaplığımda görünüyor. Yine de mağaza araması yapmak istiyorum.</span></label></div>
+            <div class="shop-stores-head"><span class="shop-step">02 / MAĞAZADA ARA</span><span>Fiyat ve stok bilgileri mağaza sayfasında görüntülenir.</span></div>
+            <div id="shopStores" class="shop-stores" aria-live="polite"></div>
+            <p class="shop-disclaimer">Kitap bağlantıları yalnızca arama açar; Tai_Soft üzerinden satış, ödeme veya sipariş yapılmaz. Amazon araması doğrudan açılır; diğer kitapçılarda ilgili siteye özel Google araması kullanılır. Baskı, ISBN, satıcı ve kargo ücretini mağazada doğrulayın.</p>
+          </div>
+          <section class="shop-wishlist-panel"><div class="section-top shop-wishlist-head"><div><div class="section-kicker">HATIRLATICI</div><h2>Alacaklarım Listesinden Seç</h2><p>Satın almak istediğin kitaba dokunarak mağaza aramasını hazırla. Teslim aldığında kaydı Kitaplığım'a aktar.</p></div></div><div id="shopWishlist" class="shop-wishlist-list"></div></section>
+        </section>
       </main>
     </div>
   </div>
-  <nav class="mobile-nav" aria-label="Mobil gezinme"><button data-page="home" data-admin-only><span>▦</span>Özet</button><button class="active" data-page="library"><span>▤</span>Kitaplığım</button><button data-page="check" data-admin-only><span>◎</span>Kontrol</button><button data-page="wishlist" data-admin-only><span>♡</span>Alacaklarım</button></nav>
+  <nav class="mobile-nav" aria-label="Mobil gezinme"><button data-page="home" data-admin-only><span>▦</span>Özet</button><button class="active" data-page="library"><span>▤</span>Kitaplığım</button><button data-page="check" data-admin-only><span>◎</span>Kontrol</button><button data-page="wishlist" data-admin-only><span>♡</span>Alacaklarım</button><button data-page="shop" data-admin-only><span>🛍</span>Satın Al</button></nav>
 
   <dialog id="bookDialog" class="dialog book-dialog"><form id="bookForm" novalidate><div class="dialog-head"><div><div class="section-kicker">KİTAP KAYDI</div><h2 id="bookDialogTitle">Yeni Kitap Ekle</h2></div><button type="button" class="icon-btn" data-close="bookDialog" aria-label="Kapat">✕</button></div><div class="dialog-body"><div class="form-grid"><div class="full cover-entry">
     <div class="camera-header"><label for="titleField">Kitap Adı *</label><span class="auto-fill-tag">KAPAKTAN OTOMATİK DOLDUR</span></div>
@@ -111,7 +131,7 @@
       <div class="detail-section detail-topic"><h3>📖 Kitabın Konusu</h3><p id="detailDescription" class="detail-copy" aria-live="polite"></p><p id="detailSource" class="detail-source"></p></div>
       <p class="detail-privacy">Bu penceredeki notlar ve açıklamalar paylaşılan kitaplıkta ziyaretçilere görünür.</p>
     </div>
-    <div class="dialog-footer detail-footer"><button type="button" class="btn outline" data-close="detailsDialog">Kapat</button><button type="button" class="btn outline" id="detailSaveDescription" data-admin-only hidden>↥ Açıklamayı GitHub’a Kaydet</button><button type="button" class="btn primary" id="detailEditBtn" data-admin-only>✎ Kitabı Düzenle</button></div>
+    <div class="dialog-footer detail-footer"><button type="button" class="btn outline" data-close="detailsDialog">Kapat</button><button type="button" class="btn outline" id="detailSaveDescription" data-admin-only hidden>↥ Açıklamayı GitHub’a Kaydet</button><button type="button" class="btn outline" id="detailShopBtn" data-admin-only>🛍 Mağazalarda Ara</button><button type="button" class="btn primary" id="detailEditBtn" data-admin-only>✎ Kitabı Düzenle</button></div>
   </dialog>
 
   <dialog id="dataDialog" class="dialog"><div class="dialog-head"><div><div class="section-kicker">VERİLERİN</div><h2>Yedekle ve Aktar</h2></div><button class="icon-btn" data-close="dataDialog" aria-label="Kapat">✕</button></div><div class="dialog-body"><p class="muted">Kitaplık GitHub deposundaki data/library.json dosyasında tutulur. Yalnızca GitHub yöneticisi bu dosyayı değiştirebilir; herkes yayınlanan son sürümü görüntüler.</p><div class="data-actions"><button class="btn primary" id="exportJsonBtn">⇩ JSON Yedeği İndir</button><button class="btn outline" id="exportCsvBtn">⇩ Excel / CSV Dışa Aktar</button><button class="btn outline" id="importBtn">⇧ JSON / CSV İçe Aktar</button><input id="importFile" type="file" accept=".json,.csv,application/json,text/csv" hidden></div><p class="small-note">İçe aktarma ve sıfırlama doğrudan GitHub deposuna kaydedilir. JSON yedeğinizde gizli bilgi bulundurmayın; herkese açık depo tüm kayıtları görünür kılar.</p><div class="danger-zone"><strong>Başlangıç kataloğu</strong><p>Yüklenen kitap görselinden hazırlanmış 57 tekil kitap kaydını yeniden yükler. GitHub’daki listeyi sıfırlar.</p><button class="btn danger" id="resetBtn">Başlangıç Kataloğunu Geri Yükle</button></div></div></dialog>

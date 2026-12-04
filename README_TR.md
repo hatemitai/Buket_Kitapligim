@@ -1,8 +1,25 @@
-# Tai_Soft Kitaplığım v2.3 — Kitap Kapağına Dokununca Durum, Notlar ve Konu Açıklaması
+# Tai_Soft Kitaplığım v2.4 — Çevrimiçi Kitap Satın Alma Bölümü
 
 Bu proje **Supabase olmadan**, GitHub Pages üzerinde yayınlanan ve GitHub fine-grained token ile yalnızca yöneticinin değiştirebildiği kitaplık uygulamasıdır. Ziyaretçiler yalnızca görüntüler.
 
-### v2.3 ile gelen yeni özellikler
+## v2.4 — Çevrimiçi Kitap Satın Al (YENİ)
+
+- **Yönetici menüsü:** `Çevrimiçi Kitap Al` sekmesini açın (Android/iPhone uygulamasında alt menüde de bulunur). Önceden belirlenen ziyaretçi kısıtlaması korunur: ziyaretçiler **yalnızca Kitaplığım** listesini ve kitap detaylarını görür.
+- **Arama:** Kitap adı ve tercihen yazar, varsa ISBN girin. 5 mağazada arama bağlantısı oluşturulur: **Kitapyurdu**, **BKM Kitap**, **D&R**, **idefix**, **Amazon Türkiye**.
+- **URL yöntemi:** Amazon Türkiye'de kitap kategorisine doğrudan arama açılır. Diğer mağazalarda, ilgili alan adına daraltılmış **Google site araması** açılır. Bu yöntem mağazaların zamanla değişebilen dahili arama yollarına bağımlılığı azaltır. Dış sitelerin fiyat, stok veya arama sonucunu **uygulama doğrulamaz**.
+- **Tekrar satın almayı önleme:** Aynı ISBN veya doğrulanmış kitap adı+yazar eşleşmesi, sahip olunan kitap için kesin uyarı üretir ve mağaza bağlantılarını geçici olarak kapatır. Açmak isteyen yönetici uyarıyı açıkça onaylamalıdır. Başlığı benzeyen başka seri/ciltler için ayrıca **benzer kayıt** uyarısı çıkar.
+- **Alacaklarım:** Bu listeden kitabın mağaza aramasını tek tıkla başlatın. Ürün fiziksel olarak teslim alındığında **Teslim Aldım** düğmesiyle kaydı `owned` (Kitaplığımda) durumuna geçirin; değişiklik GitHub'a kaydedilir. Ücret ödendiği/sipariş verildiği anda otomatik sahiplik işaretlenmez.
+- **Detay penceresinden arama:** Yönetici kitabın kapak detayını açıp `Mağazalarda Ara` düğmesiyle kitap adını ve yazarını arama ekranına aktarabilir.
+- **Ödeme yapılmaz:** Tai_Soft ürün satmaz, alışveriş sepeti barındırmaz, fiyat/stok çekmez ve ödeme verisi toplamaz. Sipariş işlemleri ilgili satıcının kendi sitesinde gerçekleştirilir.
+- **Kurulum:** Tam sürüm veya **yalnızca güncelleme** ZIP'inin içindeki dosyaları mevcut deponuza aktarın. Yalnızca güncelleme paketi `data/library.json` ve kapak görsellerini **içermez**; kayıtları korumak için tavsiye edilir.
+
+**Değişen dosyalar:** `index.html`, `assets/app.js`, `assets/shop.js` (yeni), `assets/styles.css`, `sw.js`, `README_TR.md`, `tests/test-v2-4.cjs`. Service worker sürümü `taisoft-kitapligim-v2-4-20261205`; güncellemeyi görmezseniz uygulamayı kapatıp yeniden açın ve sayfayı yenileyin.
+
+---
+
+## Önceki v2.3 özellikleri
+
+
 
 - **Kitap kapağına tıklayın/dokunun:** Kitap detay penceresi açılır; kitap adı, yazar, **Durum**, **Notlar** ve **Kitabın Konusu** gösterilir.
 - **Ziyaretçiler de okuyabilir:** Kitaplık bağlantısını açan kullanıcılar detay penceresindeki kayıtlı notları ve açıklamaları görebilir; hiçbir alanı değiştiremez.
@@ -28,7 +45,7 @@ Bu proje **Supabase olmadan**, GitHub Pages üzerinde yayınlanan ve GitHub fine
 ---
 
 
-**Güncelleme:** 05.12.2026  
+**Güncelleme:** 05.12.2026 · sürüm 2.4  
 **Platformlar:** Windows / Android / iPhone (PWA)  
 **Veri kaynağı:** GitHub deposundaki `data/library.json`  
 **Sunucu/veritabanı:** GitHub Pages + GitHub REST API; Supabase yok, SQL dosyası yok.
@@ -73,6 +90,8 @@ GitHub sayfalarında şifre saklayan bir sunucu bulunmadığından **doğrudan s
 |---|---|---|
 | Kitaplığım ve arama | Evet | **Evet** |
 | Kitap kapağı detayı, durum, notlar, konu | **Evet** | **Evet, salt okunur** |
+| Çevrimiçi Kitap Satın Al / mağaza aramaları | **Evet** | **Hayır** |
+| Alacaklarım → Teslim Aldım (GitHub kaydı) | **Evet** | **Hayır** |
 | Konu açıklamasını kaydetme / düzenleme | **Evet (GitHub onaylı)** | Hayır |
 | Kitap ekleme / düzenleme / silme | **Evet (GitHub onaylı)** | Hayır |
 | Kapak OCR ve görsel yükleme | **Evet** | Hayır |

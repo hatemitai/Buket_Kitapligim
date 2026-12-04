@@ -46,6 +46,6 @@ function response(data){return new Response(JSON.stringify(data),{status:200,hea
   assert.match(app,/const guess=OCR\.chooseText\(result,books,L\)/);
   assert.match(app,/if\(!raw\.author\)/);
   assert.match(app,/const previousAutoFields=\{\.\.\.autoFields\}/);
-  assert.match(sw,/taisoft-kitapligim-v2-3-20261205/);
+  assert.match(sw,/taisoft-kitapligim-v2-4-20261205/);
   console.log('V2.2 PASS: TSV layout, title/author extraction, series ambiguity, remote catalog verification, no invented author, required fields, PWA cache.');
 })().catch(e=>{global.fetch=previousFetch;console.error(e);process.exit(1);});
