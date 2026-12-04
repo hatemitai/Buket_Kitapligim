@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-04T22:24:08.854Z",
+  "updatedAt": "2026-12-04T22:26:58.209Z",
   "books": [
     {
       "id": "d6e3d679-f64a-4a23-accf-01ca37a2e934",
@@ -883,7 +883,7 @@
       "isbn": "",
       "series": "",
       "volume": "",
-      "status": "owned",
+      "status": "reading",
       "copies": 1,
       "format": "basılı",
       "shelf": "",
