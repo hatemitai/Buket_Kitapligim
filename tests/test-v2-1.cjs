@@ -16,6 +16,6 @@ assert.ok(!html.includes('Görüntüden Bilgileri Tanı'));
 assert.match(app,/q\('#coverCameraInput'\)\.addEventListener\('change',e=>handleCover\(e\.target\.files\?\.\[0\]\)\)/);
 assert.match(app,/const filled=fillCoverFields\(info,initialValues\)/);
 assert.match(app,/if\(coverBusy\)/);
-assert.match(sw,/taisoft-kitapligim-v2-2-20261204/);
+assert.match(sw,/taisoft-kitapligim-v2-3-20261205/);
 assert.ok(!fs.existsSync(path.join(base,'supabase','01_schema_rls.sql')));
 console.log('V2.1 tests passed: phone camera capture, direct form fill, old OCR panel removed, submit guard, new PWA cache.');

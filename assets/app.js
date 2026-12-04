@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const L=window.TaiLogic, G=window.TaiGitHub, OCR=window.TaiCoverOCR, SEED=window.TAI_SEED_BOOKS || [], KEY='taisoft_kitapligim_v1';
+  const L=window.TaiLogic, G=window.TaiGitHub, OCR=window.TaiCoverOCR, D=window.TaiBookDetails, SEED=window.TAI_SEED_BOOKS || [], KEY='taisoft_kitapligim_v1';
   const config=G.config(window.TAI_GITHUB_CONFIG||{});
   let token='',authorizedUser='',remoteSha=null,loading=false,working=false,coverFile=null,coverImageURL=null,coverJob=0,coverBusy=false,autoFields={};
   const q=(s,parent=document)=>parent.querySelector(s);
@@ -8,6 +8,7 @@
   const STATUS={owned:'Kitaplığımda',reading:'Okuyorum',finished:'Okudum',loaned:'Ödünç verdim',wishlist:'Alacaklarım'};
   const el={stats:q('#stats'),featured:q('#featuredBooks'),books:q('#libraryBooks'),wish:q('#wishlistBooks'),quick:q('#quickResults'),full:q('#fullResults')};
   let books=[],page='library',editingId=null,defaultAddStatus='owned',installEvent=null,stream=null,scanActive=false,scanRequest=0;
+  let detailBookId=null,detailJob=0,detailAbort=null,detailCandidate=null;const detailCache=new Map();
 
   function escapeHTML(value) {return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function toast(message,bad=false){
@@ -83,11 +84,80 @@
     const idx=Number((b.id||'').replace(/\D/g,''))||b.title.length;
     const image=b.cover ? `<img loading="lazy" src="./${escapeHTML(b.cover)}" alt="${escapeHTML(b.title)} kitap kapağı">` : `<div class="cover-placeholder">${escapeHTML(b.title)}</div>`;
     return `<article class="book-card">
-      <div class="book-cover" style="background:${styles[idx%styles.length]}">${image}${b.copies>1?`<span class="book-badge">${b.copies} adet</span>`:''}</div>
+      <button type="button" class="book-cover cover-trigger" data-detail="${escapeHTML(b.id)}" aria-label="${escapeHTML(b.title)} kitabının durumunu, notlarını ve konusunu görüntüle" title="Kitap detaylarını görüntüle" style="background:${styles[idx%styles.length]}">${image}${b.copies>1?`<span class="book-badge">${b.copies} adet</span>`:''}</button>
       <h3 title="${escapeHTML(b.title)}">${escapeHTML(b.title)}</h3>
       <div class="author" title="${escapeHTML(b.author)}">${escapeHTML(b.author||'Yazar belirtilmedi')}</div>
       <div class="book-meta">${statusPill(b)}<div class="card-actions" data-admin-only><button class="small-icon" data-edit="${escapeHTML(b.id)}" aria-label="${escapeHTML(b.title)} düzenle" title="Düzenle">✎</button><button class="small-icon" data-remove="${escapeHTML(b.id)}" aria-label="${escapeHTML(b.title)} sil" title="Sil">×</button></div></div>
     </article>`;
+  }
+  function detailValue(v){return String(v==null?'':v).trim();}
+  function showDetailsSynopsis(synopsis,{source='Kayıtlı açıklama',url='',allowSave=false}={}){
+    const text=detailValue(synopsis);
+    q('#detailDescription').textContent=text || 'Bu kitap için henüz güvenilir bir konu açıklaması bulunamadı. Yönetici düzenleme ekranından ekleyebilir.';
+    const node=q('#detailSource');node.replaceChildren();
+    if(text && url && /^https:\/\/(?:openlibrary\.org|books\.google\.[^/]+|www\.google\.[^/]+|play\.google\.com)\//i.test(url)){
+      node.append(document.createTextNode('Kaynak: '));
+      const a=document.createElement('a');a.href=url;a.textContent=source+' ↗';a.target='_blank';a.rel='noopener noreferrer';node.append(a);
+    }else if(text)node.textContent=source;
+    detailCandidate=allowSave && text?text:null;
+    q('#detailSaveDescription').hidden=!canEdit()||!detailCandidate;
+  }
+  async function openDetails(book){
+    if(!book || (!token && !L.isOwned(book)))return;
+    ++detailJob;if(detailAbort)detailAbort.abort();detailAbort=null;detailBookId=book.id;detailCandidate=null;
+    const job=detailJob;
+    q('#detailTitle').textContent='Kitap Detayları';
+    q('#detailBookTitle').textContent=book.title;
+    q('#detailAuthor').textContent=book.author||'Yazar bilgisi bulunmuyor';
+    q('#detailStatus').innerHTML=statusPill(book);
+    const meta=[book.series&&`Seri: ${book.series}${book.volume?' · '+book.volume+'. cilt':''}`,book.isbn&&`ISBN: ${book.isbn}`,book.publisher&&`Yayınevi: ${book.publisher}`,book.format&&`Biçim: ${book.format}`].filter(Boolean);
+    q('#detailMeta').textContent=meta.join('  •  ');
+    q('#detailNotes').textContent=detailValue(book.notes)||'Bu kitap için henüz not eklenmedi.';
+    const image=book.cover?`<img alt="${escapeHTML(book.title)} kapak görseli" src="./${escapeHTML(book.cover)}">`:'<div class="cover-placeholder">Kapak yok</div>';
+    q('#detailCover').innerHTML=image;
+    q('#detailEditBtn').hidden=!canEdit();q('#detailSaveDescription').hidden=true;
+    openDialog('detailsDialog');
+    if(book.description){showDetailsSynopsis(book.description,{source:'Yönetici tarafından kaydedilen konu açıklaması'});return;}
+    const local=D.localSynopsis(book);
+    if(local){showDetailsSynopsis(local,{source:'Eserin konusu hakkında kısa özet',allowSave:true});return;}
+    if(detailCache.has(book.id)){
+      const cached=detailCache.get(book.id);
+      showDetailsSynopsis(cached?.text||'',cached?{source:cached.source,url:cached.url,allowSave:true}:{});return;
+    }
+    q('#detailDescription').textContent='Kitabın konusu çevrimiçi kataloglarda aranıyor…';
+    q('#detailSource').textContent='İnternet bağlantısı gereklidir.';
+    detailAbort=new AbortController();
+    try{
+      const result=await D.findSynopsis(book,{signal:detailAbort.signal});
+      if(job!==detailJob || !q('#detailsDialog').open)return;
+      detailCache.set(book.id,result);
+      showDetailsSynopsis(result?.text||'',result?{source:result.source,url:result.url,allowSave:true}:{});
+    }catch(e){if(job===detailJob && q('#detailsDialog').open && e.name!=='AbortError')showDetailsSynopsis('');}
+    finally{if(job===detailJob)detailAbort=null;}
+  }
+  function closeDetails(){
+    ++detailJob;if(detailAbort)detailAbort.abort();detailAbort=null;detailBookId=null;detailCandidate=null;
+  }
+  async function saveDetailDescription(){
+    if(!requireAdmin() || !detailBookId || !detailCandidate)return;
+    const item=books.find(b=>b.id===detailBookId);if(!item)return;
+    const updated=L.sanitizeBook({...item,description:detailCandidate});
+    if(!updated)return;
+    const result=await publish(books.map(b=>b.id===item.id?updated:b),'Konu açıklaması güncellendi.');
+    if(result){showDetailsSynopsis(updated.description,{source:'Yönetici tarafından kaydedilen konu açıklaması'});}
+  }
+  async function fetchDescriptionForForm(){
+    if(!requireAdmin())return;
+    const {title,author,isbn}=readForm();if(!title||!author){toast('Önce kitap adı ve yazar bilgisini girin.',true);return;}
+    const button=q('#descriptionFetchBtn'),hint=q('#descriptionHint');button.disabled=true;hint.textContent='Kitap konusu aranıyor…';
+    try{
+      const local=D.localSynopsis({title,author});const result=local?{text:local,source:'Kısa eser özeti'}:await D.findSynopsis({title,author,isbn});
+      if(!q('#bookDialog').open || q('#titleField').value.trim()!==title || q('#authorField').value.trim()!==author){return;}
+      if(!result){hint.textContent='Güvenilir konu açıklaması bulunamadı. Kendiniz ekleyebilirsiniz.';return;}
+      const field=q('#descriptionField');if(field.value.trim() && !confirm('Mevcut konu açıklamasını katalogdaki metinle değiştirmek istiyor musunuz?'))return;
+      field.value=result.text.slice(0,3000);hint.textContent=result.source+' kaynaklı öneri aktarıldı. Kaydetmeden önce kontrol edin.';
+    }catch(e){hint.textContent='Konu bilgisi getirilemedi; elle ekleyebilirsiniz.';}
+    finally{button.disabled=false;}
   }
   function renderStats(){
     const stats=[['▤',countOwned(),'Kitaplığımda',''],['◇',books.filter(b=>b.status==='reading').length,'Okuyorum','blue'],['♡',books.filter(b=>b.status==='wishlist').length,'Alacaklarım','gold'],['✓',books.filter(b=>b.status==='finished').length,'Okudum','pink']];
@@ -148,15 +218,15 @@
     resetCoverPicker();
     editingId=b?.id||null;defaultAddStatus=wish?'wishlist':'owned';q('#bookDialogTitle').textContent=b?'Kitabı Düzenle':(wish?'Alacaklarıma Ekle':'Yeni Kitap Ekle');
     q('#bookForm').reset();const values=b||{status:defaultAddStatus,copies:1,format:'basılı'};
-    for(const key of ['title','author','isbn','series','volume','status','copies','format','shelf','publisher','notes']) {
+    for(const key of ['title','author','isbn','series','volume','status','copies','format','shelf','publisher','notes','description']) {
       const field=q('#bookForm').elements.namedItem(key);
       if(field)field.value=values[key]??'';
     }
-    q('#formDuplicate').innerHTML='';q('#isbnTip').textContent='';openDialog('bookDialog');q('#titleField').focus();
+    q('#formDuplicate').innerHTML='';q('#isbnTip').textContent='';q('#descriptionHint').textContent='Kayıtlı açıklama, kapak detaylarında herkese açık olarak görüntülenir.';openDialog('bookDialog');q('#titleField').focus();
   }
   function readForm(){
     const elements=q('#bookForm').elements;
-    const obj={};for(const key of ['title','author','isbn','series','volume','status','copies','format','shelf','publisher','notes'])obj[key]=elements.namedItem(key).value.trim();
+    const obj={};for(const key of ['title','author','isbn','series','volume','status','copies','format','shelf','publisher','notes','description'])obj[key]=elements.namedItem(key).value.trim();
     return obj;
   }
   function candidateMatches(title,isbn,author,excludeId){
@@ -398,6 +468,10 @@
     qa('[data-close]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.close==='bookDialog')resetCoverPicker();closeDialog(btn.dataset.close);}));
     qa('.dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
     q('#bookDialog').addEventListener('close',resetCoverPicker);
+    q('#detailsDialog').addEventListener('close',closeDetails);
+    q('#detailEditBtn').addEventListener('click',()=>{const id=detailBookId;closeDialog('detailsDialog');if(requireAdmin()){const b=books.find(x=>x.id===id);if(b)openBook(b);}});
+    q('#detailSaveDescription').addEventListener('click',saveDetailDescription);
+    q('#descriptionFetchBtn').addEventListener('click',fetchDescriptionForForm);
     q('#scanDialog').addEventListener('close',stopScan);
     q('#menuBtn').addEventListener('click',()=>q('#sidebar').classList.toggle('open'));
     q('#backupNav').addEventListener('click',()=>{if(requireAdmin())openDialog('dataDialog');});
@@ -423,6 +497,7 @@
     q('#shareBtn').addEventListener('click',share);
     ['titleField','authorField','isbnField','seriesField','volumeField','publisherField'].forEach(id=>q('#'+id).addEventListener('input',e=>{e.target.classList.remove('is-autofilled');duplicateHint();}));
     document.addEventListener('click',e=>{
+      const detail=e.target.closest('[data-detail]');if(detail){const b=books.find(x=>x.id===detail.dataset.detail);if(b)openDetails(b);return;}
       const edit=e.target.closest('[data-edit]');if(edit){if(!requireAdmin())return;const b=books.find(b=>b.id===edit.dataset.edit);if(b)openBook(b);return;}
       const remove=e.target.closest('[data-remove]');if(remove && requireAdmin())removeBook(remove.dataset.remove);
     });

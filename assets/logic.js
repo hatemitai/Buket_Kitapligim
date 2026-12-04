@@ -101,6 +101,7 @@
       format:['basılı','e-kitap','sesli'].includes(raw.format)?raw.format:'basılı',
       shelf:String(raw.shelf||'').trim().slice(0,120),
       notes:String(raw.notes||'').trim().slice(0,2000),
+      description:String(raw.description||'').trim().slice(0,3000),
       publisher:String(raw.publisher||'').trim().slice(0,180),
       addedAt: /^\d{4}-\d\d-\d\d/.test(String(raw.addedAt||''))?String(raw.addedAt):new Date().toISOString(),
       source:raw.source==='gorsel'?'gorsel':'manual',needsReview:Boolean(raw.needsReview)
@@ -128,7 +129,7 @@
     return rows.map(r=>Object.fromEntries(keys.map((k,i)=>[k,r[i]||''])));
   }
   function csvCell(s){const v=String(s??'');return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
-  const CSV_FIELDS=['title','author','isbn','series','volume','status','copies','format','shelf','publisher','notes'];
+  const CSV_FIELDS=['title','author','isbn','series','volume','status','copies','format','shelf','publisher','notes','description'];
   function toCSV(books){return '\uFEFF'+[CSV_FIELDS.join(';'),...(books||[]).map(b=>CSV_FIELDS.map(k=>csvCell(b[k])).join(';'))].join('\r\n');}
   function mergeBooks(existing, incoming) {
     const result=[...existing];let added=0, skipped=0;

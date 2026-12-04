@@ -1,8 +1,18 @@
-# Tai_Soft Kitaplığım v2.2 — Kameradan / Galeriden Başlık ve Yazar Otomatik Doldurma
+# Tai_Soft Kitaplığım v2.3 — Kitap Kapağına Dokununca Durum, Notlar ve Konu Açıklaması
 
 Bu proje **Supabase olmadan**, GitHub Pages üzerinde yayınlanan ve GitHub fine-grained token ile yalnızca yöneticinin değiştirebildiği kitaplık uygulamasıdır. Ziyaretçiler yalnızca görüntüler.
 
-### v2.2'de değişenler
+### v2.3 ile gelen yeni özellikler
+
+- **Kitap kapağına tıklayın/dokunun:** Kitap detay penceresi açılır; kitap adı, yazar, **Durum**, **Notlar** ve **Kitabın Konusu** gösterilir.
+- **Ziyaretçiler de okuyabilir:** Kitaplık bağlantısını açan kullanıcılar detay penceresindeki kayıtlı notları ve açıklamaları görebilir; hiçbir alanı değiştiremez.
+- **Yönetici düzenlemesi:** Detay penceresindeki *Kitabı Düzenle* düğmesi yalnızca GitHub yöneticisine açıktır. Yeni *Kitabın Konusu / Açıklaması* alanı `data/library.json` içine `description` olarak kaydedilir.
+- **Açıklama önceliği:** Yönetici tarafından kaydedilen açıklama önce gelir. Açıklama boşsa tanınmış bazı kitaplar için özgün kısa konu özetleri gösterilir. Diğer kitaplar için Google Books / Open Library üzerinden başlık-yazar/ISBN doğrulaması yapılarak konu açıklaması aranır. Sonuç bulunamazsa açıkça belirtilir; kitap konusu uydurulmaz.
+- **Konu açıklamasını kaydet:** Yönetici detayda bulunan özet için *Açıklamayı GitHub’a Kaydet* düğmesini kullanabilir. Yeni Kitap Ekle / Düzenle ekranında *Katalogdan Konu Açıklaması Getir* düğmesi de bulunur.
+- **İçe/dışa aktarma:** JSON/CSV içinde `description` alanı desteklenir. Eski dosyalarda bu alan bulunmasa bile kayıtlar sorunsuz açılır.
+- **Erişilebilirlik:** Kapaklar klavye ile seçilebilir düğmedir, ekran okuyucular için açıklayıcı etiket içerir.
+
+### Önceki v2.2 özellikleri
 
 - Kamera veya galeri kapak görüntüsü seçilince tanıma **otomatik** başlar; ayrıca OCR düğmesi yoktur.
 - Kapaktaki yazıların **satır konumu ve yazı boyutu** hesaba katılır; başlık ve yazarın karışması azaltılır.
@@ -18,7 +28,7 @@ Bu proje **Supabase olmadan**, GitHub Pages üzerinde yayınlanan ve GitHub fine
 ---
 
 
-**Güncelleme:** 04.12.2026  
+**Güncelleme:** 05.12.2026  
 **Platformlar:** Windows / Android / iPhone (PWA)  
 **Veri kaynağı:** GitHub deposundaki `data/library.json`  
 **Sunucu/veritabanı:** GitHub Pages + GitHub REST API; Supabase yok, SQL dosyası yok.
@@ -62,6 +72,8 @@ GitHub sayfalarında şifre saklayan bir sunucu bulunmadığından **doğrudan s
 | Özellik | Yönetici | Paylaşılan ziyaretçi |
 |---|---|---|
 | Kitaplığım ve arama | Evet | **Evet** |
+| Kitap kapağı detayı, durum, notlar, konu | **Evet** | **Evet, salt okunur** |
+| Konu açıklamasını kaydetme / düzenleme | **Evet (GitHub onaylı)** | Hayır |
 | Kitap ekleme / düzenleme / silme | **Evet (GitHub onaylı)** | Hayır |
 | Kapak OCR ve görsel yükleme | **Evet** | Hayır |
 | Satın Alma Kontrolü / Alacaklarım / Yönetim | Evet | Hayır |
@@ -84,10 +96,10 @@ Artık ayrıca **Görüntüden Bilgileri Tanı**, **Tanınan Metin** veya **Bu m
 
 ## 4. Mevcut v1.0 verileri
 
-v1.0 uygulaması kitapları cihazın **localStorage** alanında tutuyordu. v2.2 yalnızca **GitHub üzerindeki paylaşılan JSON**'u değiştirir. v1.0'da 57 başlangıç kitabı dışında kendi eklediğiniz kayıtlar varsa:
+v1.0 uygulaması kitapları cihazın **localStorage** alanında tutuyordu. v2.3 yalnızca **GitHub üzerindeki paylaşılan JSON**'u değiştirir. v1.0'da 57 başlangıç kitabı dışında kendi eklediğiniz kayıtlar varsa:
 
 1. Eski v1.0 uygulamasından **JSON yedeği** indirin.
-2. v2.2 uygulamasına yönetici olarak giriş yapın.
+2. v2.3 uygulamasına yönetici olarak giriş yapın.
 3. **Yedekle ve Aktar → JSON/CSV İçe Aktar** ile bu dosyayı ekleyin.
 4. Mükerrer kayıtlar atlanır. Kitaplık GitHub'da güncellenir.
 
@@ -108,6 +120,7 @@ index.html                      Sayfa, yönetici oturumu, kamera ile otomatik fo
 assets/config.js                GitHub repo/yönetici adı — ASLA gizli anahtar içermez
 assets/github-store.js          GitHub login / SHA / commit / kapak yükleme
 assets/cover-ocr.js             Türkçe/İngilizce OCR + metin geometrisi, yazar tespiti, seri denetimi, Open Library/Google Books doğrulaması
+assets/book-details.js          Kitap konu açıklaması (özgün kısa özetler + doğrulanmış katalog araması)
 assets/app.js                   Uygulama arayüzü ve yönetici denetimleri
 assets/logic.js                 ISBN / arama / tekrar kontrolü / veri doğrulama
 assets/seed-data.js             57 kitaplık açılış kataloğu
@@ -122,6 +135,7 @@ tests/test-logic.cjs            Temel iş kuralı testleri
 tests/test-v2.cjs               GitHub entegrasyon sözleşmesi / OCR tahmin testleri
 tests/test-v2-1.cjs             Telefon kamerası + direkt form + önbellek testleri
 tests/test-v2-2.cjs             İki alan, OCR satır konumu, katalog doğrulama, seri belirsizliği, eksik yazar testleri
+tests/test-v2-3.cjs             Konu metni, başlık-yazar eşleşmesi, detay ekranı, güvenlik, yeni CSV alanı testleri
 ```
 
 **Hiçbir Supabase SQL şeması, `01_schema_rls.sql`, backend veya erişim anahtarı dosyası gerekmez.**
@@ -136,6 +150,7 @@ node tests/test-logic.cjs
 node tests/test-v2.cjs
 node tests/test-v2-1.cjs
 node tests/test-v2-2.cjs
+node tests/test-v2-3.cjs
 ```
 
 Doğrulananlar: 57 kitap kayıt bütünlüğü, ISBN, Unicode/Türkçe eşleştirme, seri algılama, GitHub kullanıcı adı/izin denetimi, GitHub yazma ve eşzamanlı değişiklik çakışması, taklit edilmiş tarayıcı API yanıtlarıyla ziyaretçi/yönetici giriş ve kapak OCR/form/commit akışı. **Gerçek GitHub hesabınızda giriş, gerçek Tesseract CDN/dil dosyası indirmesi ve fiziksel iOS/Android cihazı uçtan uca test edilmemiştir.**
@@ -143,3 +158,16 @@ Doğrulananlar: 57 kitap kayıt bütünlüğü, ISBN, Unicode/Türkçe eşleşti
 ### Lisans ve veri güvenliği
 
 Kod MIT lisanslıdır. Kitap kapağı görselleri ve Tai_Soft marka içeriği ilgili hak sahiplerine aittir. Public GitHub deposuna görselleri yüklemekten önce haklarınızı ve yayın izninizi kontrol edin.
+
+
+## 8. Kitap kapağına dokunarak detayları açma (v2.3)
+
+1. **Kitaplığım** sayfasında istediğiniz kitabın **kapak görseline** tıklayın veya telefondan dokunun. Aynı özellik yönetici hesabının Genel Bakış / Alacaklarım ekranlarında da kullanılabilir.
+2. Açılan **Kitap Detayları** penceresinde kitabın adı, yazarı, **Durum** etiketi, **Notlar** ve **Kitabın Konusu** görüntülenir. Kayıtta not yoksa *Henüz not eklenmedi* ifadesi görünür.
+3. **Konu açıklaması** önce GitHub kataloğundaki `description` alanından yüklenir. Boşsa tanınmış eserler için kısa özgün özet veya çevrimiçi katalogdan doğrulanmış açıklama görüntülenir. Harici katalog verisi bulunmayabilir ve her kitap için açıklama garanti edilmez.
+4. Yönetici olarak giriş yapıldıysa *Kitabı Düzenle* seçeneğiyle **Notlar** ve **Kitabın Konusu / Açıklaması** alanları değiştirilip GitHub’a kaydedilebilir. Katalogdan getirilen uygun bir açıklamayı doğrudan kaydetme düğmesi de görünür.
+5. Açıklamaların çevrimiçi sorgulanması için internet gerekir; katalog servisleri kota, yayın hakkı, tarayıcı ve erişim koşullarına bağlıdır. Daha önce yönetici tarafından kaydedilmiş metin GitHub kataloğundan çevrimdışı önbelleğe alınır.
+
+**GitHub mevcut verilerini koruma:** Projeyi güncellerken varsa sunucuda değiştirilmiş `data/library.json` dosyanızın üzerine başlangıç katalog dosyasını **yazmayın**. Güncel `index.html`, `assets/*.js`, `assets/styles.css` ve `sw.js` dosyalarını yükleyin; katalog zaten varsa olduğu gibi bırakın. Açıklama alanı eski kayıtlar için opsiyoneldir.
+
+**Kişisel veri uyarısı:** Notlar ve açıklamalar public GitHub Pages üzerinden ziyaretçilere görünür. Ödünç alan kişinin adı, telefon numarası, adresi veya gizli kişisel notları bu alanlara yazmayın. GitHub Pages özel ziyaretçi girişi sağlamaz.
