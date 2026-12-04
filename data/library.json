@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-04T21:56:40.400Z",
+  "updatedAt": "2026-12-04T21:56:52.488Z",
   "books": [
     {
       "id": "seed-001",
@@ -603,7 +603,7 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Çehov’un öykü seçkileri, sıradan insanların umutlarını, hayal kırıklıklarını ve toplumsal ilişkilerini ince gözlemlerle anlatır. Seçkideki hikâyeler yayınevine göre farklılık gösterebilir.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
       "source": "gorsel",
