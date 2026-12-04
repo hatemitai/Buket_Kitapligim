@@ -1,7 +1,25 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-04T21:24:01.046Z",
+  "updatedAt": "2026-12-04T21:27:31.149Z",
   "books": [
+    {
+      "id": "99620f99-db9a-4ee7-8f43-6a8338330353",
+      "title": "Insanciklar",
+      "author": "Fyodor Dostoyevski",
+      "isbn": "",
+      "series": "",
+      "volume": "",
+      "status": "wishlist",
+      "copies": 1,
+      "format": "basılı",
+      "shelf": "",
+      "notes": "",
+      "publisher": "Toker Yayinlari",
+      "addedAt": "2026-12-04T21:27:28.937Z",
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/99620f99-db9a-4ee7-8f43-6a8338330353-1796419648976.webp"
+    },
     {
       "id": "83356aa7-d238-4c96-ba39-351cf210daaf",
       "title": "Son Koloni",
