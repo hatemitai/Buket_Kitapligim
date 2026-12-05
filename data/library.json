@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:41:36.090Z",
+  "updatedAt": "2026-12-05T15:43:26.641Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -736,12 +736,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Konu: Hollanda’nın İspanyol yönetimine karşı isyanının gölgesinde, yolları kesişen Yahudi genç kız Esther ile yaşlı bir Hıristiyan ressamın dostluğu etrafında şekillenir. Şiddetten kurtarılan Esther’in kilisede sergilenecek bir dini tabloya modellik yapmasıyla hem sanatın hem de karakterlerin iç dünyası sorgulanır.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-037.webp"
+      "cover": "assets/covers/custom/seed-037-1796485404046.webp"
     },
     {
       "id": "seed-038",
