@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:20:57.331Z",
+  "updatedAt": "2026-12-05T15:21:50.947Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -964,7 +964,7 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Jack London’ın bütün eserlerine bir simgeci natüralizm örneği olan Deniz Kurdu ile devam ediyoruz. Varlıklı bir aileden gelen Humphrey Van Weyden, geçirdiği deniz kazasının ardından Hayalet adlı uskunanın kaptanı Wolf Larsen tarafından kurtarılır. Barışçıl bir *beyefendi* olarak, iradesi dışında Larsen’in hizmetine girmesiyle kendini şiddet dolu *gerçek dünya*da bulacak; bu deneyim onu elitist bir entelektüelden, cesur bir eylem adamına dönüştürecektir.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
       "source": "gorsel",
