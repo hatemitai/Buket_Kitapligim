@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:15:03.872Z",
+  "updatedAt": "2026-12-05T15:16:00.698Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -52,7 +52,7 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "“Kirpi demişti değil mi Yiğit? Bu saatten sonra dikenlerini esirgemeyecekti. Bir böğürtlen gibi olacak, onun tatlı yanını görmek isteyenler önce dikenlerine katlanacaktı. Parmakları kanayacaktı, canları yanacaktı. Kolay olmak, kolay ölmekti. Kolayca ölmeyecekti! Kendine söz verdi bu kez.”\n\nYalnızca nefes aldığımız kadar mı hayattayız? Hayatımızı oluşturan bir parça da hiç var olmadığımız zaman dilimi değil midir? Ailemize, atalarımıza görünmez iplerle bağlıyız aslında hepimiz. Ve bu iplerle ilmek ilmek örülüyor kaderimiz...",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
       "source": "gorsel",
