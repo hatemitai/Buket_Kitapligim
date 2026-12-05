@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:33:54.254Z",
+  "updatedAt": "2026-12-05T15:34:37.488Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -204,12 +204,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "“Gözünden akan tek bir damla yaşa\n\nkıyamadığım kadın bana ihanet etti...\"\n\n \n\nYaşanan tüm acılar ve mutluluklar\n\ntek kalemde silinebilir miydi? \n\nYiğit Arslanoğlu, acı çekiyordu…\n\nAsya ise bir girdabın içinde savruluyordu. Bir yanda sevdiği adam  bir yanda kardeş bildiği kadın vardı. Birbirine gönülden bağlı iki insanın aşkı uğruna savaşmıştı.\n\nAncak Yiğit, bu savaşta karşısındaydı.\n\nYiğit ve Asya arasındaki koşulsuz aşk bu yalanı\n\nunutturabilir miydi?",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-009.webp"
+      "cover": "assets/covers/custom/seed-009-1796484875312.webp"
     },
     {
       "id": "seed-010",
