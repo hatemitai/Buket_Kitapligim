@@ -1,8 +1,8 @@
 (() => {
   'use strict';
-  const L=window.TaiLogic, G=window.TaiGitHub, OCR=window.TaiCoverOCR, D=window.TaiBookDetails, S=window.TaiShop, SEED=window.TAI_SEED_BOOKS || [], KEY='taisoft_kitapligim_v1';
+  const L=window.TaiLogic, G=window.TaiGitHub, Session=window.TaiAdminSession, OCR=window.TaiCoverOCR, D=window.TaiBookDetails, S=window.TaiShop, SEED=window.TAI_SEED_BOOKS || [], KEY='taisoft_kitapligim_v1';
   const config=G.config(window.TAI_GITHUB_CONFIG||{});
-  let token='',authorizedUser='',remoteSha=null,loading=false,working=false,coverFile=null,coverImageURL=null,coverJob=0,coverBusy=false,autoFields={};
+  let token='',authorizedUser='',remoteSha=null,restoringSession=false,loading=false,working=false,coverFile=null,coverImageURL=null,coverJob=0,coverBusy=false,autoFields={};
   const q=(s,parent=document)=>parent.querySelector(s);
   const qa=(s,parent=document)=>[...parent.querySelectorAll(s)];
   const STATUS={owned:'Kitaplığımda',reading:'Okuyorum',finished:'Okudum',loaned:'Ödünç verdim',wishlist:'Alacaklarım'};
@@ -57,11 +57,49 @@
       const key=q('#githubToken').value.trim();const result=await G.login(config,key);
       token=key;authorizedUser=result.user.login;remoteSha=result.snapshot.sha;
       books=result.snapshot.books.map(L.sanitizeBook).filter(Boolean);q('#githubToken').value='';
-      closeDialog('adminDialog');setAdminUI();renderAll();toast(`GitHub yöneticisi @${authorizedUser} olarak giriş yapıldı.`);
-    }catch(e){q('#loginError').hidden=false;q('#loginError').textContent=e.message;token='';authorizedUser='';remoteSha=null;setAdminUI();}
+      const stored=Session.save(config,key);
+      closeDialog('adminDialog');setAdminUI();renderAll();
+      toast(stored?`GitHub yöneticisi @${authorizedUser} olarak giriş yapıldı. Yenilemede oturum korunacak.`:`GitHub yöneticisi @${authorizedUser} olarak giriş yapıldı. Tarayıcı oturum saklamayı engelliyor; yenilemede yeniden giriş gerekebilir.`,!stored);
+    }catch(e){q('#loginError').hidden=false;q('#loginError').textContent=e.message;q('#githubToken').value='';token='';authorizedUser='';remoteSha=null;Session.clear(config);setAdminUI();}
     finally{btn.disabled=false;btn.textContent='GitHub ile Yetkilendir';}
   }
-  function adminLogout(){closeDialog('bookDialog');closeDialog('dataDialog');token='';authorizedUser='';remoteSha=null;coverFile=null;working=false;setAdminUI();refreshLibrary({showToast:true});toast('Yönetici oturumu sonlandırıldı.');}
+  async function restoreAdminSession(){
+    if(token || restoringSession)return;
+    const saved=Session.load(config);
+    if(!saved){await refreshLibrary();return;}
+    restoringSession=true;
+    q('#roleBadge').textContent='Yönetici oturumu doğrulanıyor...';
+    q('#adminLoginBtn').disabled=true;
+    try{
+      // A stored token alone NEVER grants editing: GitHub must validate identity,
+      // repository permission and the current catalogue SHA again after a reload.
+      const result=await G.login(config,saved.token);
+      const parsed=result.snapshot.books.map(L.sanitizeBook).filter(Boolean);
+      if(parsed.length!==result.snapshot.books.length)throw Error('Kitaplık verisi doğrulanamadı.');
+      token=saved.token;authorizedUser=result.user.login;remoteSha=result.snapshot.sha;
+      books=parsed;setAdminUI();renderAll();
+    }catch(e){
+      token='';authorizedUser='';remoteSha=null;setAdminUI();
+      if(e.status===401 || e.code==='ADMIN_UNAUTHORIZED'){
+        Session.clear(config);
+        toast('GitHub yönetici oturumu geçersiz veya yetkisi kaldırılmış. Lütfen yeniden giriş yapın.',true);
+      }else if(navigator.onLine){
+        // For network/temporary API errors retain the tab session, but never
+        // grant admin access before fresh GitHub verification succeeds.
+        toast('Yönetici oturumu doğrulanamadı; bağlantı düzeldiğinde tekrar denenecek.',true);
+      }
+      await refreshLibrary();
+    }finally{
+      restoringSession=false;q('#adminLoginBtn').disabled=false;
+      if(!token)setAdminUI();
+    }
+  }
+  function adminLogout(){
+    Session.clear(config);
+    closeDialog('bookDialog');closeDialog('dataDialog');
+    token='';authorizedUser='';remoteSha=null;coverFile=null;working=false;
+    q('#githubToken').value='';setAdminUI();refreshLibrary({showToast:true});toast('Yönetici oturumu sonlandırıldı.');
+  }
   function shareURL(){const u=new URL(location.href);u.search='';u.hash='';return u.toString();}
   async function share(){
     const url=shareURL();try{if(navigator.share){await navigator.share({title:'Tai_Soft Kitaplığım',url});return;}if(navigator.clipboard)await navigator.clipboard.writeText(url);else{prompt('Paylaşım adresini kopyalayın:',url);return;}toast('Salt okunur kitaplık bağlantısı kopyalandı.');}catch(e){if(e.name!=='AbortError')prompt('Paylaşım adresi:',url);}
@@ -581,6 +619,15 @@
   }
   books=initialBooks();
   try{if(localStorage.getItem(KEY+'_theme')==='dark')document.body.classList.add('dark');}catch(e){}
-  bind();updateConnection();setAdminUI();renderAll();refreshLibrary();registerSW();
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden && !token && navigator.onLine)refreshLibrary();});
+  bind();updateConnection();setAdminUI();renderAll();
+  if(Session.load(config))restoreAdminSession();else refreshLibrary();
+  registerSW();
+  // If connectivity was missing during page load, verify saved credentials once
+  // online. Until verification, the visitor/read-only permission remains active.
+  window.addEventListener('online',()=>{if(!token && !restoringSession && Session.load(config))restoreAdminSession();});
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden && !token && navigator.onLine && !restoringSession){
+      if(Session.load(config))restoreAdminSession();else refreshLibrary();
+    }
+  });
 })();

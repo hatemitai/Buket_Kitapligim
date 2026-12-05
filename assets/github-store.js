@@ -61,11 +61,11 @@
     const t=String(token||'').trim();if(!t)throw Error('GitHub Fine-grained token gereklidir.');
     const userRes=await checked(await fetch('https://api.github.com/user',{headers:apiHeaders(t),cache:'no-store'}));
     const user=await userRes.json();
-    if(String(user.login||'').toLowerCase()!==cfg.adminGithubUsername.toLowerCase())throw Error('Bu GitHub hesabı yönetici olarak tanımlanmamış.');
+    if(String(user.login||'').toLowerCase()!==cfg.adminGithubUsername.toLowerCase()){const e=Error('Bu GitHub hesabı yönetici olarak tanımlanmamış.');e.code='ADMIN_UNAUTHORIZED';throw e;}
     // Authenticated access to exact configured repo; server enforces contents:write on PUT.
     const repoRes=await checked(await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`,{headers:apiHeaders(t),cache:'no-store'}));
     const repo=await repoRes.json();
-    if (!repo.permissions || !repo.permissions.push)throw Error('GitHub hesabınızın bu depoya yazma yetkisi bulunmuyor.');
+    if (!repo.permissions || !repo.permissions.push){const e=Error('GitHub hesabınızın bu depoya yazma yetkisi bulunmuyor.');e.code='ADMIN_UNAUTHORIZED';throw e;}
     const snapshot=await load(cfg,{token:t});
     return {user:{login:user.login,avatar_url:user.avatar_url},snapshot};
   }

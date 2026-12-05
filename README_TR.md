@@ -1,8 +1,21 @@
-# Tai_Soft Kitaplığım v2.4 — Çevrimiçi Kitap Satın Alma Bölümü
+# Tai_Soft Kitaplığım v2.5 — Sayfa Yenilemede Yönetici Oturumunu Koruma
 
 Bu proje **Supabase olmadan**, GitHub Pages üzerinde yayınlanan ve GitHub fine-grained token ile yalnızca yöneticinin değiştirebildiği kitaplık uygulamasıdır. Ziyaretçiler yalnızca görüntüler.
 
-## v2.4 — Çevrimiçi Kitap Satın Al (YENİ)
+## v2.5 — Yönetici oturumu sayfa yenilenince korunur (YENİ)
+
+- **Sorun düzeltildi:** Önceki sürümlerde GitHub yönetici anahtarı yalnızca JavaScript belleğinde olduğundan F5 veya mobil yenileme oturumu kapatıyordu.
+- **Oturum devamlılığı:** Başarılı yetkilendirmeden sonra erişim anahtarı sadece aynı sekmenin `sessionStorage` alanında, en fazla **12 saat** saklanır. Sayfa yenilense de anahtar geri okunabilir. Sekme/tarayıcı oturumu kapandığında veya depolama silindiğinde tekrar giriş gerekebilir.
+- **Güvenlik doğrulaması:** Her sayfa yüklemesinde `GET /user`, depo yetkileri ve kitaplık dosyası GitHub API üzerinden **yeniden doğrulanmadan** yönetici işlemleri açılmaz. İnternet kesilirse ziyaretçi gibi salt okunur görünüm korunur; bağlantı geri geldiğinde doğrulama yeniden denenir.
+- **Çıkış:** Çıkış düğmesi hem bellekteki anahtarı hem de `sessionStorage` içindeki oturum kaydını siler. GitHub yetkisi iptal edilirse/süresi dolarsa yeniden giriş istenir.
+- **Gizlilik:** Anahtar `localStorage`, cookie, HTML, ZIP, URL, `data/library.json` veya GitHub deposuna yazılmaz. Ancak geçici `sessionStorage` JavaScript tarafından erişilebildiği için yalnızca güvenilir cihazlarda ve **kısa süreli, tek depoyla sınırlandırılmış** bir fine-grained token kullanın. Tarayıcı eklentileri veya kötü amaçlı komut dosyaları risk oluşturabilir. GitHub hesabınızın gerçek parolasını buraya girmeyin.
+- **Kurulum:** Mevcut kayıtları korumak için **yalnızca güncelleme** paketini kullanın. `data/library.json` ve `assets/covers/custom/` klasörüne dokunmayın. GitHub Pages dağıtımı tamamlandıktan sonra uygulamayı yenileyin. Bu değişiklik eski girişleri geriye dönük kurtaramaz; ilk kez bir defa yeniden giriş yapmanız gerekir.
+
+**Değişen dosyalar:** `assets/app.js`, `assets/admin-session.js` (yeni), `assets/github-store.js`, `index.html`, `sw.js`, `README_TR.md`, `tests/test-v2-5-session.cjs`.
+
+---
+
+## v2.4 — Çevrimiçi Kitap Satın Al
 
 - **Yönetici menüsü:** `Çevrimiçi Kitap Al` sekmesini açın (Android/iPhone uygulamasında alt menüde de bulunur). Önceden belirlenen ziyaretçi kısıtlaması korunur: ziyaretçiler **yalnızca Kitaplığım** listesini ve kitap detaylarını görür.
 - **Arama:** Kitap adı ve tercihen yazar, varsa ISBN girin. 5 mağazada arama bağlantısı oluşturulur: **Kitapyurdu**, **BKM Kitap**, **D&R**, **idefix**, **Amazon Türkiye**.
@@ -45,7 +58,7 @@ Bu proje **Supabase olmadan**, GitHub Pages üzerinde yayınlanan ve GitHub fine
 ---
 
 
-**Güncelleme:** 05.12.2026 · sürüm 2.4  
+**Güncelleme:** 05.12.2026 · sürüm 2.5  
 **Platformlar:** Windows / Android / iPhone (PWA)  
 **Veri kaynağı:** GitHub deposundaki `data/library.json`  
 **Sunucu/veritabanı:** GitHub Pages + GitHub REST API; Supabase yok, SQL dosyası yok.
@@ -80,7 +93,7 @@ GitHub sayfalarında şifre saklayan bir sunucu bulunmadığından **doğrudan s
 5. **Repository permissions:** `Contents → Read and write` (Metadata: read genelde otomatik gelir). **Administration, Actions, Workflows, Secrets** yetkileri **gerekmez**.
 6. Token'ı oluşturup kopyalayın; uygulamada **GitHub Yönetici Girişi** penceresine yapıştırın → **GitHub ile Yetkilendir**.
 7. Uygulama, token ile `GET /user`, `GET /repos/{owner}/{repo}` ve katalog okuması yaparak GitHub kullanıcı adını ve depo erişim yetkisini kontrol eder. Kaydetme işlemi `PUT /repos/{owner}/{repo}/contents/...` üzerinden yapılır.
-8. **Çıkış** düğmesine basıldığında token uygulama değişkeninden temizlenir. Sayfa kapatılır veya yenilenirse tekrar giriş gerekir. Token localStorage/cookie/HTML/repo içine yazılmaz. Tarayıcı uzantıları, cihaz güvenliği ve üçüncü taraf JavaScript güvenliği yine önemlidir.
+8. **Çıkış** düğmesine basıldığında token hem bellekten hem de `sessionStorage` alanından silinir. **Sayfa yenilemesinde yeniden giriş gerekmez**: geçici oturum yüklenip GitHub tarafından yeniden doğrulanır. Oturum en fazla **12 saat** saklanır ve depolama temizlenirse, süre dolarsa veya token geçersiz olursa giriş yenilenir. Token `localStorage`/cookie/HTML/repo içine yazılmaz. Tarayıcı uzantıları ve üçüncü taraf JavaScript güvenliği önemlidir.
 
 **Dikkat:** Fine-grained token'ı GitHub'da yalnızca gerekli repo ile kısıtlayın. Token ekran görüntüsü, ZIP veya GitHub kaynak dosyalarına asla yapıştırmayın. Çalınırsa GitHub → Settings → Developer settings → Personal access tokens üzerinden iptal edin. GitHub'ın kendi yetkileri nedeniyle sadece arayüz düğmelerinin gizlenmesine güvenilmiyor.
 
