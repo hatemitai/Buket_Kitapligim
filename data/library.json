@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:25:11.864Z",
+  "updatedAt": "2026-12-05T15:26:40.235Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -603,12 +603,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Tüm zamanların en iyi yazarlarından olan Tolstoy, insanın bitmek bilmez hırslarını, paraya karşı olan tutkusunu ve doyumsuzluğunu, insan ihtirasının ne denli dizginlenemez bir şey olduğunu anlattığı Efendi ile Uşak’ta aynı zamanda sınıfsal fark konusunu sarsıcı bir hikâyeyle anlatıyor.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-030.webp"
+      "cover": "assets/covers/custom/seed-030-1796484397892.webp"
     },
     {
       "id": "seed-031",
