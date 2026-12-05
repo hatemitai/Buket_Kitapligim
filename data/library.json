@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:31:58.678Z",
+  "updatedAt": "2026-12-05T15:33:54.254Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -185,12 +185,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Asya Özkurt...\n\nHenüz yirmi yaşındaydı. Başına gelen bütün acılara boyun eğmişti. Onun acı dolu hikâyesi hayata gözlerini açtığı anda başlamıştı. Annesi doğum sırasında hayatını kaybetmiş, kızını kimsesiz bırakıp gitmişti... Öz babası tarafından annesinin ölümünden sorumlu tutulmuştu. Sonra, kendine bir şans tanıdı. Hayatın zorluklarıyla savaşmak istedi; \n\nderken karşısına bir fırsat çıktı. Asya başına gelecekleri bilmeden kendi ayaklarının üzerinde durabilmek için hayatın ona sunduğu bu fırsatı kabul etti.\n\n \n\nYiğit Arslanoğlu…\n\nSert, despot ama bir o kadar da hisli bir genç adam…\n\nBir gün  masmavi gözleriyle denizi kıskandırabilecek bir güzelliğe sahip Asya’yı gördü. O mavi gözler bu sert adamın kalbiyle buluşmuş, yüreğine bir ışık gibi doğmuştu.\n\n O heybetli adam, bu küçük kadına\n\nyenilebileceğini nasıl bilebilirdi?",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-008.webp"
+      "cover": "assets/covers/custom/seed-008-1796484831990.webp"
     },
     {
       "id": "seed-009",
