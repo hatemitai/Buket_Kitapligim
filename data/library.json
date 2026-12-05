@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:28:02.823Z",
+  "updatedAt": "2026-12-05T15:29:02.834Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -90,12 +90,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "“İçimdeki seni bir bilsen, bendeki seni bir görsen... Öyle bir girdin ki dünyama, sana öyle bir karıştım ki artık sensiz nefes alamıyorum.”\n\nAşkı birbirlerinde keşfetmenin sarhoşluğuyla ayakları yere basmayan Asya ve Fatih için günler, geç kalınmışlığın acısını çıkarmakla geçiyordu. Özlem, ihtiraslı bir rüzgâr gibi dalgalar hâlinde onları kıvrandırıyordu. Geçmiş ve gelecek medcezir eşliğinde yok oluyordu, sadece yaşadıkları an kalıyordu ellerinde. Yavaşça, kaygısızca, fütursuzca… \n\n“Hayatımdaki iki önemli erkekten sonra, buraya birlikte gelebileceğim tek erkek sensin. Onların yerini sadece sen doldurabilirsin. Biri babamdı. Diğeri büyükbabam. Sense âşık olmanın ne demek olduğunu öğrendiğim adamsın. Bir gülüşünle erimenin nasıl olduğunu hissettiren, bir bakışınla kalbimi çarptıran tek gerçeğimsin.” \n\nAşk hiç vermediği cömertliğini onlara sunarken sinsi bir düşman gibi pusuda bekleyen hissiyatsızlığın, Asya’ya kucak açtığından ikisi de habersizdi. Düşman, hiç ummadıkları bir anda en mutlu günlerine bir adım kala üzerlerine çöktüğünde aşkın gücü, his anestezisinin üstesinden gelebilir miydi?",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-003.webp"
+      "cover": "assets/covers/custom/seed-003-1796484540606.webp"
     },
     {
       "id": "seed-004",
