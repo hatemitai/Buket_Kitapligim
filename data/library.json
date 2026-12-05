@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:29:52.747Z",
+  "updatedAt": "2026-12-05T15:31:58.678Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -812,12 +812,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "79 yaşındaki kurgusal eski Hollywood yıldızı Evelyn Hugo, hayatının ve kariyerinin gerçek yüzünü anlatmak için biyografi yazdırmaya karar verir.\n1950'lerden başlayıp onlarca yıla yayılan hikâyede Evelyn; şöhrete yükselişini, gizli aşklarını ve yedi evliliğinin ardındaki sırları muhabir Monique Grant'e aktarır.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-041.webp"
+      "cover": "assets/covers/custom/seed-041-1796484716483.webp"
     },
     {
       "id": "seed-042",
