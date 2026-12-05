@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:09:33.917Z",
+  "updatedAt": "2026-12-05T15:12:14.843Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -1069,7 +1069,7 @@
     {
       "id": "seed-055",
       "title": "Anatomi",
-      "author": "",
+      "author": "Dana Schwartz",
       "isbn": "",
       "series": "",
       "volume": "",
@@ -1078,12 +1078,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
-      "publisher": "",
+      "description": "Hazel Sinnett’ın görünürde her şeyi vardı: güçlü bir aile, para, ufukta iyi bir evlilik. Ancak o, cerrah olma hayallerinin peşine düşmek istiyordu. Bunun için erkek kılığına girerek ünlü Dr. Beecham’ın anatomi derslerine katılacak kadar da ileri gitmişti. \nSr. Beecham çevirdiği oyunu fark ettiğinde ona kaderini değiştirecek bir teklifte bulundu: Hazel, Kraliyet Hekimlik Sınavı’nı geçebilirse ilk kadın cerrah olacaktı. Artık Hazel’ın çalışmak için kitaplardan daha fazlasına ihtiyacı vardı: Üzerinde inceleme yapabileceği cesetlere.\nÖlmenin çok kolay olduğu bir şehirde hayatta kalmaya çalışan bir mezarcı\n\nBirkaç yıl önce Edinburgh’yı kasıp kavuran Roma humması geri dönmüş ve yoksullar birer birer sırra kadem basmaya başlamıştı. Jack Currer hiç olmadığı kadar tehlikeli olan bu şehrin karanlık mezarlıklarında dolaşarak bilimadamları için ceset çalıyordu.\nJack ve Hazel’ın yolları kesiştiğinde birlikte sadece ceset değil, Edinburgh’nın sırlarını da gömüldükleri yerden kazıp çıkaracaklardı. Ve belki de bu sırların en tehlikelisi kalplerinde filizlenen aşktı.",
+      "publisher": "İndigo Kitap",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
-      "needsReview": true,
-      "cover": "assets/covers/seed-055.webp"
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/seed-055-1796483532619.webp"
     },
     {
       "id": "seed-056",
