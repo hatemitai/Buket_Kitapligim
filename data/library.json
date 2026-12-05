@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:12:14.843Z",
+  "updatedAt": "2026-12-05T15:15:03.872Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -755,12 +755,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Stefan Zweig, 1881'de Viyana'da dünyaya geldi. Avrupa'da iyi bir eğitim gördü. I. Dünya Savaşı sırasında İsviçre'de ikamet etti.\nSavaş sonrasında ilk evliliğini Frederike von Winternit'le yaptı. 1934'de N\"azi baskısı nedeniyle ülkesini terk etti.\n1939'da ikinci evliliğini Lotte Altman'la yaptı. Sonra New York'a, ardından da Brezilya'ya gitti ve buraya yerleştir.\n1942'de intihar etti. Çeşitli sebepler söylense de bu intiharın asıl sebebi hiç bilinmedi.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-038.webp"
+      "cover": "assets/covers/custom/seed-038-1796483701489.webp"
     },
     {
       "id": "seed-039",
