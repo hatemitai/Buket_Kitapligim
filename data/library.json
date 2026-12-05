@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:40:29.422Z",
+  "updatedAt": "2026-12-05T15:41:36.090Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -622,12 +622,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Moliere [Jean-Baptiste Poquelin] (1622-1673): Clermont Koleji’nde Latin ve Yunan dili ve edebiyatı dersleri aldı. Hukuk öğrenimi gördü, 1641’de kabul edildiği barodan ayrıldı. Zamanını ve dehasını tiyatroya adadı. Ölene dek, yani otuz yıl boyunca tiyatro eserleri yazdı, yönetti ve temsillerde rol aldı. Klasik Fransız komedyasının kurucusu olarak kabul edilmesini sağlayan bir gelenek yaratmayı başardı. İlk olarak 1673 yılında Palais-Royal’de sahnelenen bu oyun Moliere’in yazdığı son komedyadır. Daha önce Orta Çağ tiyatrosu ve commedia dell’arte tarafından da işlenen tıp eğitimi, hekimlik gibi temaları ele alır, bu iki kurumu acımasızca eleştirir. Oyunun ilk temsillerinde hastalık hastası Argan’ı da kendisi oynamıştır. Bu temsillerden birinin sonuna doğru sahnede fenalaşmış, kısa bir süre sonra da hayatını kaybetmiştir. Hastalık Hastası prologları ve ara oyunları da içeren tam metniyle Hasan Ali Yücel Klasikler Dizisi’nde.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-031.webp"
+      "cover": "assets/covers/custom/seed-031-1796485293559.webp"
     },
     {
       "id": "seed-032",
