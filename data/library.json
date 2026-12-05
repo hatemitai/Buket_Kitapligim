@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:29:02.834Z",
+  "updatedAt": "2026-12-05T15:29:52.747Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -109,12 +109,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Roman; aşk, acı, sadakat ve yeniden doğuş temaları etrafında şekilleniyor. Sevdiği kişiyi iyileştirmeye çalışan karakterlerin karşısına çıkan beklenmedik engeller, kalp ritmi ve ölüm imgesiyle harmanlanan duygusal bir gerilimle anlatılıyor.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-004.webp"
+      "cover": "assets/covers/custom/seed-004-1796484590389.webp"
     },
     {
       "id": "seed-005",
