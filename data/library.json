@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:45:23.594Z",
+  "updatedAt": "2026-12-05T15:45:40.744Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -935,7 +935,7 @@
     },
     {
       "id": "seed-048",
-      "title": "Hainin Mührü",
+      "title": "Hainin Mührü - Kayıp Liman",
       "author": "Övgü Deveci Safi",
       "isbn": "",
       "series": "",
