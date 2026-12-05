@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:17:06.978Z",
+  "updatedAt": "2026-12-05T15:18:06.498Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -527,12 +527,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "Paraya tutkuyla bağlı Harpagon, servetini kaybetme korkusuyla çocuklarının evlilik kararlarına bile karışır. Oyun, cimriliğin aile ilişkilerini ve insan davranışlarını nasıl biçimlendirdiğini mizahla anlatır.",
+      "description": "Moliere (Jean-Baptiste Poquelin) (1622-1673); Eserlerindeki tiplemelerle dünya edebiyatında, Shakespeare’den sonra insan gerçekliğine belki de en derinlemesine nüfuz eden oyun yazarlarından biridir. Kadınlar Mektebi’nden Kibarlık Budalası’na, Cimri’den Hastalık Hastası’na bu oyunlar, sadece dönemin tutucu otoritelerini rahatsız etmekle kalmamış, tazaliklerini bugüne kadar korumuşlardır.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-026.webp"
+      "cover": "assets/covers/custom/seed-026-1796483884209.webp"
     },
     {
       "id": "seed-027",
