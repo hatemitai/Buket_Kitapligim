@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:22:38.508Z",
+  "updatedAt": "2026-12-05T15:23:54.069Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -147,12 +147,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Ben bir adam sevdim. Sevdiği insanlara ölüm getireceğini düşündüğü için sevmeyi kendine yasak edinen bir adamı. Ben koskoca evde yapayalnız kalan küçücük bir kız sevdim. Annesiz büyümüş bir kızı. Ben, aslında en çok o kızın annesi olmayı, o adamın zemherisini ısıtan güneş olmayı sevdim. Ruhumdaki kıpırtılar, dudaklarımdan minik bir tebessüm koparttığında gözlerimi kapattım ve gözlerimin önünde beliren sevdiğim adamın silüetine derin bir iç çektim. Derler ki aşk, uçsuz bucaksız diyarlardaki masallarda güzel, o masal kahramanlarında özel. Derler ki mutlu son yalnızca masallarda biter. Sonunu bilmediğim masalımın içinde kahramanım Poyraz olduğu sürece onun sesini duyduğum, onun maviliklerine baktığım ve içime çektiğim her koku, onun kokusu olduğu sürece ben hep aynı masalı yaşamak isteyecek, hiç bitmemesini dileyecektim.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-006.webp"
+      "cover": "assets/covers/custom/seed-006-1796484231720.webp"
     },
     {
       "id": "seed-007",
