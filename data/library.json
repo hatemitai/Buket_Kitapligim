@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:43:26.641Z",
+  "updatedAt": "2026-12-05T15:45:23.594Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -935,8 +935,8 @@
     },
     {
       "id": "seed-048",
-      "title": "Hanın Mührü",
-      "author": "Övgü Deveci Sarı",
+      "title": "Hainin Mührü",
+      "author": "Övgü Deveci Safi",
       "isbn": "",
       "series": "",
       "volume": "",
