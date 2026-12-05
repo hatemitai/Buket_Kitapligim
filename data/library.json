@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:26:40.235Z",
+  "updatedAt": "2026-12-05T15:28:02.823Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -71,12 +71,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "İstanbul'da üniversite okumak ve yeni bir başlangıç yapmak isteyen Asya, kalacak yer planının bozulması ve yaşadığı hayal kırıklıklarının ardından beklenmedik bir teklifle karşılaşır. İntörn hekim olan Fatih ile başlayan ve küçük bir yalanla şekillenen ev arkadaşlığı, zamanla arkadaşlıktan aşka dönüşür; hikâyede geçmişin izleri, gurur, kaybetme korkusu ve gizli duygular öne çıkar.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-002.webp"
+      "cover": "assets/covers/custom/seed-002-1796484480582.webp"
     },
     {
       "id": "seed-003",
