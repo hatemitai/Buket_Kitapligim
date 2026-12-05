@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:17:01.735Z",
+  "updatedAt": "2026-12-05T15:17:06.978Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -527,7 +527,7 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Paraya tutkuyla bağlı Harpagon, servetini kaybetme korkusuyla çocuklarının evlilik kararlarına bile karışır. Oyun, cimriliğin aile ilişkilerini ve insan davranışlarını nasıl biçimlendirdiğini mizahla anlatır.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
       "source": "gorsel",
