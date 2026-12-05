@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:36:43.770Z",
+  "updatedAt": "2026-12-05T15:39:12.221Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -983,12 +983,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Jane Austen (1775-1817): Sadece kırk iki yıllık, gözden uzak ve sade yaşantısına karşın yazdıklarıyla \"roman tarihinin ilk büyük (ve sahici) kültü\" olmayı başaran bir 19. yüzyıl romancısıdır. Sayısız TV ve sinema uyarlamalarının yanısıra tüm \"satış / okunma\" anketlerinin de gösterdiği üzere, yazarın 1813’de yayınlanan ikinci romanı Gurur ve Önyargı tüm zamanların en sevilen romanlarının başında gelir. Bu da, sanırız, Austen’in, dünyanın pek çok yerinde geleneklerin kadına biçtiği \"en iyi gelecek\" rolüyle kadınların aşklarını seçme hakkı arasındaki gerilimi \"mizah, zeka ve sevecenlik\"le yansıtmasından kaynaklanmaktadır. Hamdi Koç (1963): İstanbul Üniversitesi İngiliz Dili ve Edebiyatı Bölümü`nü bitirdi. Hokka dergisinin yayın kurulunda bulundu. 1992`de Çocuk Ölümü Şarkıları`ndan başlayarak hemen her yapıtıyla dikkat çeken Hamdi Koç`un o tarihten bu yana beş romanı yayımlandı. Eserlerini çevirdiği yazarlar arasında Shakespeare, Faulkner, Beckett ve Joyce yer alıyor.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-050.webp"
+      "cover": "assets/covers/custom/seed-050-1796485149903.webp"
     },
     {
       "id": "seed-051",
