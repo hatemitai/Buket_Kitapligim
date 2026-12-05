@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:39:12.221Z",
+  "updatedAt": "2026-12-05T15:40:29.422Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -945,12 +945,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "SULAR ALTINDA KALMIŞ ACIMASIZ BİR DÜNYADA KAYBOLMAYA HAZIR MISINIZ? \nKaderini reddeden tatlı yüzlü yalancı, Lunulata. \nKardeşinden başka kimsesi olmayan elsiz katil, Arm. \nAilesinden koparılmış öfkeli asker, Dante.  İşlemediği bir suçu üstlenen masum mahkûm, Beau.  \nVe kazanmak için her şeyi yapmaya hazır hırslı bir oyunbaz, Hodbin. \nGezgin Şehir, Ark Ulusu ve Kaya Şehirleri’nin, entrikaları, ihanetleri ve sırlarıyla dolu bu dünyada; birbirine hiç güvenmeyen beş genç, özgürlüklerine kavuşmak için bilinmeyen bir limana doğru yelken açmak zorundalar. \nPeki, ulaşmak istedikleri bu liman gerçekten var mı? \nVe bu beş genç oraya varmak için kendilerine bile ihanet etmeyi göze alabilecekler mi?",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-048.webp"
+      "cover": "assets/covers/custom/seed-048-1796485227021.webp"
     },
     {
       "id": "seed-049",
