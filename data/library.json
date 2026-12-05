@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T15:34:37.488Z",
+  "updatedAt": "2026-12-05T15:35:50.371Z",
   "books": [
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
@@ -774,12 +774,12 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "Süleyman`ın tapınağından çıkan, Yahudilerin kutsal emaneti yedi kollu şamdanın 455 yılında Roma`yı yağmalayan Vandalların eline geçmesi, kentin Yahudi cemaatinde şok etkisi yaratır. Cemaatin yaşlıları, olan biteni gelecek kuşaklara aktarması için o sırada yedi yaşında olan Benjamin`i de yanlarına alarak kutsal Menora`yı denizaşırı yolculuğuna uğurlarlar. Seksen yıl sonra aynı Benjamin, şamdanı Yahudilere geri vermesi için İmparator İustinianos`a yalvarmak üzere Bizans`a gider. İustinianos`un Kudüs`teki bir Hıristiyan kilisesine gönderdiği şamdan, orada kaybolmuştur. Ancak Zweig Gömülü Şamdan`da söylenceye bir gün yeniden kavuşma umudu barındıran bir final atfeder.",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-039.webp"
+      "cover": "assets/covers/custom/seed-039-1796484948207.webp"
     },
     {
       "id": "seed-040",
