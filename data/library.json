@@ -1,7 +1,26 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T17:35:38.996Z",
+  "updatedAt": "2026-12-07T12:59:53.931Z",
   "books": [
+    {
+      "id": "fe9632cf-90b4-40f7-bdd6-124e7831127f",
+      "title": "Zaten Kırılmış Bir Kızsın",
+      "author": "Ahmet Yavuz",
+      "isbn": "",
+      "series": "",
+      "volume": "",
+      "status": "owned",
+      "copies": 1,
+      "format": "basılı",
+      "shelf": "",
+      "notes": "",
+      "description": "",
+      "publisher": "Dokuz Yaynlar",
+      "addedAt": "2026-12-07T12:59:50.936Z",
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/fe9632cf-90b4-40f7-bdd6-124e7831127f-1796648391208.webp"
+    },
     {
       "id": "dc712c40-0668-404d-82c2-fdf4462719be",
       "title": "Insanciklar",
