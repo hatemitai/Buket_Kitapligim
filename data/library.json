@@ -1,7 +1,26 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-07T13:02:22.155Z",
+  "updatedAt": "2026-12-07T13:04:14.842Z",
   "books": [
+    {
+      "id": "fec9dbbb-dce3-43d6-be3d-cf2930e7470a",
+      "title": "M SAİD Yılmaz",
+      "author": "BÜYÜLER VE KURŞUNLAR DEVRİM RÜZGARLARI",
+      "isbn": "",
+      "series": "",
+      "volume": "",
+      "status": "owned",
+      "copies": 1,
+      "format": "basılı",
+      "shelf": "",
+      "notes": "",
+      "description": "",
+      "publisher": "",
+      "addedAt": "2026-12-07T13:04:11.173Z",
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/fec9dbbb-dce3-43d6-be3d-cf2930e7470a-1796648651472.webp"
+    },
     {
       "id": "43f6951e-bc1e-4386-a262-717f5c016659",
       "title": "Giryan",
