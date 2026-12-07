@@ -1,7 +1,26 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-07T12:59:53.931Z",
+  "updatedAt": "2026-12-07T13:02:22.155Z",
   "books": [
+    {
+      "id": "43f6951e-bc1e-4386-a262-717f5c016659",
+      "title": "Giryan",
+      "author": "Emirhan Bikeç",
+      "isbn": "",
+      "series": "",
+      "volume": "",
+      "status": "owned",
+      "copies": 1,
+      "format": "basılı",
+      "shelf": "",
+      "notes": "",
+      "description": "",
+      "publisher": "",
+      "addedAt": "2026-12-07T13:02:18.855Z",
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/43f6951e-bc1e-4386-a262-717f5c016659-1796648539152.webp"
+    },
     {
       "id": "fe9632cf-90b4-40f7-bdd6-124e7831127f",
       "title": "Zaten Kırılmış Bir Kızsın",
