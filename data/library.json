@@ -1,7 +1,26 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T07:32:01.744Z",
+  "updatedAt": "2026-12-08T07:32:51.056Z",
   "books": [
+    {
+      "id": "b0708e81-7ed6-4007-9406-8f98835865d0",
+      "title": "Baytar Hanım - Güriz",
+      "author": "Meryem SOYLU",
+      "isbn": "",
+      "series": "",
+      "volume": "",
+      "status": "owned",
+      "copies": 1,
+      "format": "basılı",
+      "shelf": "",
+      "notes": "",
+      "description": "",
+      "publisher": "",
+      "addedAt": "2026-12-08T07:32:47.909Z",
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/b0708e81-7ed6-4007-9406-8f98835865d0-1796715167941.webp"
+    },
     {
       "id": "3ce593af-02ed-413a-a8a7-b8ee06ddccdf",
       "title": "Herkes Gider mi?",
