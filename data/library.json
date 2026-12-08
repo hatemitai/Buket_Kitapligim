@@ -1,7 +1,26 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T07:31:16.478Z",
+  "updatedAt": "2026-12-08T07:32:01.744Z",
   "books": [
+    {
+      "id": "3ce593af-02ed-413a-a8a7-b8ee06ddccdf",
+      "title": "Herkes Gider mi?",
+      "author": "Salih ÇAĞLAYAN",
+      "isbn": "",
+      "series": "",
+      "volume": "",
+      "status": "owned",
+      "copies": 1,
+      "format": "basılı",
+      "shelf": "",
+      "notes": "",
+      "description": "",
+      "publisher": "",
+      "addedAt": "2026-12-08T07:31:58.885Z",
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/3ce593af-02ed-413a-a8a7-b8ee06ddccdf-1796715118906.webp"
+    },
     {
       "id": "595d595c-7e24-4084-8efa-d8001ed07c32",
       "title": "BİZE SEN KALA TEHLİKELİ DÜŞLER",
