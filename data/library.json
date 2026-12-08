@@ -1,7 +1,26 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T07:30:41.442Z",
+  "updatedAt": "2026-12-08T07:31:16.478Z",
   "books": [
+    {
+      "id": "595d595c-7e24-4084-8efa-d8001ed07c32",
+      "title": "BİZE SEN KALA TEHLİKELİ DÜŞLER",
+      "author": "Selda KESER",
+      "isbn": "",
+      "series": "",
+      "volume": "",
+      "status": "owned",
+      "copies": 1,
+      "format": "basılı",
+      "shelf": "",
+      "notes": "",
+      "description": "",
+      "publisher": "",
+      "addedAt": "2026-12-08T07:31:13.595Z",
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/595d595c-7e24-4084-8efa-d8001ed07c32-1796715073617.webp"
+    },
     {
       "id": "b8bb4474-fd2b-4829-9971-07046f06c994",
       "title": "Güz Gözleri",
