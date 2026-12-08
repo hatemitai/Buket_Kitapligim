@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T07:42:18.659Z",
+  "updatedAt": "2026-12-08T07:42:35.757Z",
   "books": [
     {
       "id": "2b0e7244-c489-4e6c-abf5-87127316060e",
@@ -579,7 +579,7 @@
       "isbn": "",
       "series": "Proje X",
       "volume": "1",
-      "status": "owned",
+      "status": "wishlist",
       "copies": 1,
       "format": "basılı",
       "shelf": "",
