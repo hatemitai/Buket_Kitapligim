@@ -1,7 +1,26 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T07:30:06.749Z",
+  "updatedAt": "2026-12-08T07:30:41.442Z",
   "books": [
+    {
+      "id": "b8bb4474-fd2b-4829-9971-07046f06c994",
+      "title": "Güz Gözleri",
+      "author": "Şeyma Demir",
+      "isbn": "",
+      "series": "",
+      "volume": "",
+      "status": "owned",
+      "copies": 1,
+      "format": "basılı",
+      "shelf": "",
+      "notes": "",
+      "description": "",
+      "publisher": "",
+      "addedAt": "2026-12-08T07:30:38.842Z",
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/b8bb4474-fd2b-4829-9971-07046f06c994-1796715038866.webp"
+    },
     {
       "id": "d730393a-10f3-4a8c-9174-1d468a0a016f",
       "title": "Güneşin Dokunuşu",
