@@ -1,7 +1,26 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T07:27:28.061Z",
+  "updatedAt": "2026-12-08T07:30:06.749Z",
   "books": [
+    {
+      "id": "d730393a-10f3-4a8c-9174-1d468a0a016f",
+      "title": "Güneşin Dokunuşu",
+      "author": "Ece Nihan TUZCALI",
+      "isbn": "",
+      "series": "",
+      "volume": "",
+      "status": "owned",
+      "copies": 1,
+      "format": "basılı",
+      "shelf": "",
+      "notes": "",
+      "description": "",
+      "publisher": "",
+      "addedAt": "2026-12-08T07:30:03.640Z",
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/d730393a-10f3-4a8c-9174-1d468a0a016f-1796715003670.webp"
+    },
     {
       "id": "fec9dbbb-dce3-43d6-be3d-cf2930e7470a",
       "title": "M. Said YILMAZ",
