@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T08:06:49.078Z",
+  "updatedAt": "2026-12-08T08:06:52.620Z",
   "books": [
     {
       "id": "2b0e7244-c489-4e6c-abf5-87127316060e",
@@ -1015,7 +1015,7 @@
       "shelf": "",
       "notes": "",
       "description": "Amok Koşucusu doktor olarak yardıma ihtiyaç duyan bir insana el uzatmanın vicdani yükümlülüğüyle kendi karmaşık duyguları arasında sıkışıp kalan bir adamın hikâyesidir. Hollanda Doğu Hint Adaları’nda görev yapan bir doktor, dara düşüp kendisine başvuran çok zengin bir kadının *yardım* talebini geri çevirir. Zira kadının mağrur ve hesapçı tavrı karşısında büyük bir öfkeye kapılmış, gururuna yenik düşmüştür. Ancak söz konusu olan insan hayatıdır. Kısa süre içinde pişmanlığın pençesine düşer. Kadına yardım etmeyi saplantı haline getiren doktor, Malezya halkında rastlanan bir nevi öldürücü delilik olan hummanın, amokun etkisi altına girer.",
-      "favorite": true,
+      "favorite": false,
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
       "source": "gorsel",
