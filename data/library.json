@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T07:37:25.717Z",
+  "updatedAt": "2026-12-08T07:37:54.544Z",
   "books": [
     {
       "id": "2b0e7244-c489-4e6c-abf5-87127316060e",
@@ -815,9 +815,9 @@
       "description": "",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-032.webp"
+      "cover": "assets/covers/custom/seed-032-1796715472336.webp"
     },
     {
       "id": "seed-033",
