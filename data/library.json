@@ -1,7 +1,26 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T07:32:51.056Z",
+  "updatedAt": "2026-12-08T07:33:40.992Z",
   "books": [
+    {
+      "id": "2b0e7244-c489-4e6c-abf5-87127316060e",
+      "title": "Baytar Hanım - Saye",
+      "author": "Meryem Soylu",
+      "isbn": "",
+      "series": "",
+      "volume": "",
+      "status": "owned",
+      "copies": 1,
+      "format": "basılı",
+      "shelf": "",
+      "notes": "",
+      "description": "",
+      "publisher": "",
+      "addedAt": "2026-12-08T07:33:38.553Z",
+      "source": "manual",
+      "needsReview": false,
+      "cover": "assets/covers/custom/2b0e7244-c489-4e6c-abf5-87127316060e-1796715218580.webp"
+    },
     {
       "id": "b0708e81-7ed6-4007-9406-8f98835865d0",
       "title": "Baytar Hanım - Güriz",
