@@ -1,0 +1,52 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const L=require('../assets/logic.js');
+const G=require('../assets/github-store.js');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const app=fs.readFileSync(path.join(root,'assets/app.js'),'utf8');
+const css=fs.readFileSync(path.join(root,'assets/styles.css'),'utf8');
+const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+const data=JSON.parse(fs.readFileSync(path.join(root,'data/library.json'),'utf8'));
+assert.equal(data.books.length,68,'Original 68 book catalogue must stay intact');
+assert.equal(new Set(data.books.map(x=>x.id)).size,data.books.length,'Duplicate IDs');
+for(const b of data.books){
+  const item=L.sanitizeBook(b);assert.equal(item.favorite,false,'Old books default to not-favorite');
+  if(b.cover)assert.ok(fs.existsSync(path.join(root,b.cover)),`Missing cover: ${b.cover}`);
+}
+assert.equal(L.sanitizeBook({title:'Yeni'}).favorite,false);
+assert.equal(L.sanitizeBook({title:'Yeni',favorite:true}).favorite,true);
+assert.equal(L.sanitizeBook({title:'Yeni',favorite:'true'}).favorite,true);
+assert.equal(L.sanitizeBook({title:'Yeni',favorite:'false'}).favorite,false);
+assert.equal(L.sanitizeBook({title:'Yeni',favorite:'0'}).favorite,false);
+assert.equal(L.sanitizeBook({title:'Yeni',favorite:'1'}).favorite,true);
+const fav=L.sanitizeBook({...data.books[0],favorite:true});
+const csv=L.toCSV([fav]);
+assert.match(csv.split(/\r?\n/)[0],/favorite/);
+assert.equal(L.sanitizeBook(L.parseCSV(csv)[0]).favorite,true,'CSV roundtrip preserves favorite');
+const json=JSON.parse(JSON.stringify({books:[fav]}));
+assert.equal(L.sanitizeBook(json.books[0]).favorite,true,'JSON roundtrip preserves favorite');
+assert.equal(L.mergeBooks([],json.books).books[0].favorite,true,'Imported favorite is preserved');
+for (const id of ['page-favorites','favoriteBooks','favoriteSearch','favoriteSort','favoriteCount','favoriteResultCount','favoriteEmpty','favoriteField','detailFavoriteBtn']) {
+  assert.ok(html.includes(`id="${id}"`),`Missing favorites UI ${id}`);
+}
+assert.match(html,/data-page="favorites" data-admin-only/,'Navigation protected by role');
+assert.match(html,/data-page="favorites" data-admin-only><span>♥<\/span>Favoriler/,'Mobile navigation protected');
+assert.match(html,/id="detailFavoriteBtn" data-admin-only/,'Details edit admin only');
+assert.match(app,/function toggleFavorite\(id\)/);
+assert.match(app,/const result=await publish\(books\.map\(b=>b\.id===id\?updated:b\)/,'Favorites must persist to GitHub');
+assert.match(app,/if\(!requireAdmin\(\)\)return;/,'Never bypass server-controlled admin checks');
+assert.match(app,/obj\.favorite=elements\.namedItem\('favorite'\)\.checked/);
+assert.match(app,/function renderFavorites\(\)/);
+assert.match(app,/let list=books\.filter\(b=>\(!!token \|\| L\.isOwned\(b\)\)/,'Guest private wishlist protection');
+assert.match(app,/typeof createImageBitmap==='function'/,'Safari image fallback');
+assert.match(css,/\.favorite-toggle\.is-favorite/);
+assert.match(sw,/taisoft-kitapligim-v2-6-20261208/);
+for (const match of sw.matchAll(/'\.\/([^']+)'/g)) if(match[1])assert.ok(fs.existsSync(path.join(root,match[1])),`Missing PWA asset: ${match[1]}`);
+const workflow=fs.readFileSync(path.join(root,'.github/workflows/deploy.yml'),'utf8');
+assert.match(workflow,/actions\/deploy-pages@v4/);
+assert.match(workflow,/pages: write/);
+assert.equal(typeof G.save,'function');
+console.log('V2.6 PASS: all 68 user books+images, favorite data defaults/CSV/JSON/import, GitHub persistence, admin-only UI, mobile navigation, Safari fallback, PWA asset integrity, Pages workflow.');

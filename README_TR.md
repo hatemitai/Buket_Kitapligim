@@ -1,4 +1,36 @@
-# Tai_Soft Kitaplığım v2.5 — Sayfa Yenilemede Yönetici Oturumunu Koruma
+# Tai_Soft Kitaplığım v2.6 — Favori Kitaplarım + Hata Kontrolleri
+
+## Yeni: Favori Kitaplarım
+
+- Yönetici girişi yapınca yan menü ve mobil alt menüde **♥ Favori Kitaplarım** görünür.
+- Her kitap kapağının sağ üstünde **♡ / ♥** bulunur. Favori işaretlemesini yalnızca GitHub üzerinden yetkilendirilmiş yönetici değiştirebilir. Kitap kapağına dokunmak yine durum/notlar/konu detaylarını açar.
+- Kitap detayındaki **Favorilere Ekle / Favorilerden Çıkar** düğmesi aynı kaydı günceller.
+- Yeni Kitap Ekle / Kitabı Düzenle formunda **Favori Kitaplarım listesine ekle** seçeneği bulunur.
+- Favoriler sayfasında arama, sıralama, sayım ve boş liste görünümü bulunur; seçilen favoriler GitHub `data/library.json` dosyasındaki `favorite: true/false` değeriyle saklanır.
+- Mevcut 68 kitap aynen korunur. Favori alanı olmayan eski kayıtlar otomatik **favori değil** sayılır. Hiçbir kitabı sizin adınıza rastgele favori seçmedim.
+- CSV ve JSON yedeklerinde favori bilgisi korunur (`favorite` sütunu). Eski CSV ve JSON dosyaları da içe aktarılabilir.
+- **Ziyaretçi izinleri değişmedi**: yalnızca Kitaplığım ve kitap detaylarını görüntüler. Favoriler menüsü ve değiştirme düğmeleri sadece yöneticiye gösterilir. Ancak GitHub public depo verileri genel erişime açıktır; buradaki `favorite` alanı da gizli değildir.
+
+## Güvenli yükseltme
+
+**Tavsiye edilen:** `Buket_Kitapligim_v2.6_Yalnizca_Guncelleme.zip` dosyasının içeriğini deponun ana dizinine yerleştirin. Bu pakette `data/library.json`, `assets/covers/` ve kullanıcı kapakları yoktur. Mevcut kitap kayıtlarınız korunur. Değişiklikler yayınlandıktan sonra uygulamayı bir kez kapatıp açın veya yenileyin; PWA önbellek sürümü güncellenmiştir.
+
+**Tam sürüm:** `Buket_Kitapligim_v2.6_Tam.zip` içindeki `Buket_Kitapligim-main` klasörünün *içeriğini* GitHub depo köküne koyun. Halihazırda canlı kitaplığınız varsa tam sürümdeki `data/library.json` ile canlı kayıtlarınızı **asla üstüne yazmayın**; ZIP, 8 Aralık 2026 tarihinde yüklediğiniz 68 kitaplık anlık kopyayı içerir.
+
+**Yönetici yetkisi** GitHub Fine-grained PAT ile doğrulanır, Supabase/SQL kullanılmaz. Ziyaretçiler GitHub public sayfada yalnızca okuyabilir; GitHub API'de yazma izinleri yoktur. Token saklama süresi ve sayfa yenileme davranışı v2.5 ile aynıdır (sessionStorage, en çok 12 saat, yeniden GitHub doğrulaması).
+
+## Hata kontrolleri
+
+- V2.5 paketinde eksik olan `.github/workflows/deploy.yml` yeniden eklendi: GitHub Pages Source = GitHub Actions seçiliyse proje yayınlanabilir.
+- Eski sürümün testlerindeki sabit **57 kitap** varsayımı, yüklediğiniz 68 kitaplık güncel katalogla uyumlu hale getirildi.
+- Kitap düzenlenirken mevcut `needsReview` durumu korunur ve favori tercihi kaybolmaz.
+- GitHub ayarları bulunmayan yerel test sunucusunda da yüklenen 68 kitaplık `data/library.json` görüntülenir. Eski iPhone/Safari sürümleri için kapak dönüştürmede `createImageBitmap` alternatifi eklendi.
+- Her kitap kapağı yolu ve önbellek listesi denetlendi; kayıt ve silme GitHub'ın SHA çakışma korumasını kullanmaya devam ediyor.
+- Kod ve tarayıcı testlerinde ağ/GitHub API sahte cevaplarla doğrulandı. Gerçek GitHub hesabı, kamera OCR ve fiziksel Android/iPhone cihazlarında uçtan uca test yapılmadı.
+
+---
+
+# Önceki Sürüm v2.5 — Yönetici Oturumu
 
 Bu proje **Supabase olmadan**, GitHub Pages üzerinde yayınlanan ve GitHub fine-grained token ile yalnızca yöneticinin değiştirebildiği kitaplık uygulamasıdır. Ziyaretçiler yalnızca görüntüler.
 

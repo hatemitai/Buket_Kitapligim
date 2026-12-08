@@ -6,7 +6,7 @@ const G=require('../assets/github-store.js');
 const L=require('../assets/logic.js');
 const OCR=require('../assets/cover-ocr.js');
 const seed=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/library.json'),'utf8'));
-assert.equal(seed.books.length,57);
+assert.ok(seed.books.length>=68, "User supplied catalogue must not lose the 68 existing records");
 assert.equal(G.config({},{hostname:'alice.github.io',pathname:'/taisoft-kitapligim/'}).repo,'taisoft-kitapligim');
 assert.equal(G.config({},{hostname:'alice.github.io',pathname:'/taisoft-kitapligim/'}).adminGithubUsername,'alice');
 assert.equal(G.config({},{hostname:'localhost',pathname:'/'}),null);

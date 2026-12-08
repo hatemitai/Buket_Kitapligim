@@ -113,3 +113,20 @@ body.dark .cover-entry .form-input{background:#14293b}
 @media(max-width:760px){.mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.shop-panel,.shop-wishlist-panel{padding:17px 13px}.shop-search-fields{grid-template-columns:1fr}.shop-wish-item{flex-wrap:wrap}.shop-wish-actions{width:100%}.shop-wish-actions .btn{flex:1}.shop-panel-top,.shop-stores-head{align-items:flex-start;flex-direction:column;gap:4px}}
 @media(max-width:385px){.shop-stores{gap:8px}.shop-store{padding:12px 7px}.shop-store .btn{font-size:9px}.shop-wish-actions .btn{font-size:9px}}
 body.dark .shop-warning p{color:#46617a}body.dark .shop-override{background:#493c22;border-color:#80633b}body.dark .shop-override label{color:#f5dbaf}
+
+/* v2.6 — Favori Kitaplarım: responsive heart toggles, dedicated collection. */
+.nav-item .nav-count{margin-left:auto;min-width:24px;width:auto;line-height:22px;font-size:11px;padding:0 6px;border-radius:99px;color:#e5c0ca;background:#4b2d43;text-align:center;font-weight:800}
+.cover-shell{position:relative;width:100%}
+.cover-shell .book-cover{width:100%}
+.favorite-toggle{position:absolute;z-index:2;top:8px;right:8px;width:35px;height:35px;border:1px solid #d4dbe5;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:750;line-height:1;background:#fffef1f5;color:#697589;box-shadow:0 2px 12px #10233345;transition:transform .18s ease,color .18s ease,background .18s ease}
+.favorite-toggle:hover{transform:scale(1.08);background:#fff}
+.favorite-toggle.is-favorite{color:#d72f6c;background:#fff4f7;border-color:#f0b4c6}
+.favorite-toggle:focus-visible{outline:3px solid #19b8a1;outline-offset:2px}
+.favorite-form-option{display:flex!important;align-items:center;gap:11px;border:1px solid var(--line);border-radius:11px;padding:13px 14px;background:var(--bg);cursor:pointer;font-weight:800!important;color:var(--ink)}
+.favorite-form-option input{width:19px;height:19px;accent-color:#df4b83;flex-shrink:0}
+#page-favorites .page-title p{max-width:780px}
+#favoriteEmpty .btn{margin-top:16px}
+body.dark .favorite-toggle{background:#243449;color:#b8c4d3;border-color:#657184}
+body.dark .favorite-toggle.is-favorite{background:#502c40;color:#ff91ae;border-color:#a15775}
+@media(max-width:760px){.mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}.mobile-nav button{font-size:8px;min-width:0}.mobile-nav button span{font-size:20px}.favorite-toggle{top:5px;right:5px;width:33px;height:33px;font-size:21px}}
+@media(max-width:390px){.favorite-toggle{width:30px;height:30px}}

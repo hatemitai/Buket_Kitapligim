@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const L=require('../assets/logic.js'),D=require('../assets/book-details.js');
 const root=path.resolve(__dirname,'..');
 const books=JSON.parse(fs.readFileSync(path.join(root,'data/library.json'),'utf8')).books;
-assert.equal(books.length,57,'seeded books should be unchanged');
+assert.ok(books.length>=68,'Existing 68 records must be preserved');
 let a=L.sanitizeBook({title:'Satranç',author:'Stefan Zweig',status:'reading',notes:'İlk satır\nİkinci satır',description:'Baskı özetini yazdım.'});
 assert.equal(a.description,'Baskı özetini yazdım.');assert.equal(a.status,'reading');
 assert.equal(L.parseCSV(L.toCSV([a]))[0].description,'Baskı özetini yazdım.');
@@ -42,6 +42,6 @@ const response=o=>new Response(JSON.stringify(o),{status:200,headers:{'Content-T
  assert.ok(app.includes('showDetailsSynopsis(book.description'),'Admin saved synopsis should take precedence');
  assert.ok(app.includes('(!token && !L.isOwned(book))'),'Guests cannot inspect non-public wishlists');
  assert.ok(app.includes('if(!requireAdmin())return;'),'Write actions require admin');
- assert.ok(sw.includes('taisoft-kitapligim-v2-4-20261205'));assert.ok(sw.includes('./assets/book-details.js'));
+ assert.ok(sw.includes('taisoft-kitapligim-v2-6-20261208'));assert.ok(sw.includes('./assets/book-details.js'));
  console.log('V2.3 PASS: detail panel, public status/notes, local synopsis, catalog matching, Open Library and Google Books, CSV, admin-only edit, offline cache.');
 })().catch(err=>{console.error(err);process.exitCode=1}).finally(()=>{global.fetch=oldFetch});

@@ -1,5 +1,5 @@
 /* Tai_Soft Kitaplığım — versioned app-shell offline cache */
-const CACHE='taisoft-kitapligim-v2-5-20261205';
+const CACHE='taisoft-kitapligim-v2-6-20261208';
 const ASSETS=[
   './',
   './index.html',

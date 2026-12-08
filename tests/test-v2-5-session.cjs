@@ -38,7 +38,7 @@ assert.match(app,/await G\.login\(config,saved\.token\)/);
 assert.match(app,/Session\.clear\(config\)/);
 assert.match(app,/if\(Session\.load\(config\)\)restoreAdminSession\(\)/);
 assert.ok(html.indexOf('assets/admin-session.js')<html.indexOf('assets/app.js'));
-assert.match(sw,/taisoft-kitapligim-v2-5-20261205/);
+assert.match(sw,/taisoft-kitapligim-v2-6-20261208/);
 assert.ok(sw.includes('./assets/admin-session.js'));
 assert.equal(typeof G.login,'function');
 console.log('V2.5 PASS: save/restore across reload, repo scope, 12-hour expiry, logout, corrupt/blocked storage, fresh GitHub validation, PWA asset registration.');
