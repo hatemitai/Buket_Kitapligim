@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T08:05:37.023Z",
+  "updatedAt": "2026-12-08T08:06:49.078Z",
   "books": [
     {
       "id": "2b0e7244-c489-4e6c-abf5-87127316060e",
@@ -1315,7 +1315,7 @@
       "shelf": "",
       "notes": "",
       "description": "Hazel Sinnett’ın görünürde her şeyi vardı: güçlü bir aile, para, ufukta iyi bir evlilik. Ancak o, cerrah olma hayallerinin peşine düşmek istiyordu. Bunun için erkek kılığına girerek ünlü Dr. Beecham’ın anatomi derslerine katılacak kadar da ileri gitmişti. \nSr. Beecham çevirdiği oyunu fark ettiğinde ona kaderini değiştirecek bir teklifte bulundu: Hazel, Kraliyet Hekimlik Sınavı’nı geçebilirse ilk kadın cerrah olacaktı. Artık Hazel’ın çalışmak için kitaplardan daha fazlasına ihtiyacı vardı: Üzerinde inceleme yapabileceği cesetlere.\nÖlmenin çok kolay olduğu bir şehirde hayatta kalmaya çalışan bir mezarcı\n\nBirkaç yıl önce Edinburgh’yı kasıp kavuran Roma humması geri dönmüş ve yoksullar birer birer sırra kadem basmaya başlamıştı. Jack Currer hiç olmadığı kadar tehlikeli olan bu şehrin karanlık mezarlıklarında dolaşarak bilimadamları için ceset çalıyordu.\nJack ve Hazel’ın yolları kesiştiğinde birlikte sadece ceset değil, Edinburgh’nın sırlarını da gömüldükleri yerden kazıp çıkaracaklardı. Ve belki de bu sırların en tehlikelisi kalplerinde filizlenen aşktı.",
-      "favorite": false,
+      "favorite": true,
       "publisher": "İndigo Kitap",
       "addedAt": "2026-12-04T00:00:00.000Z",
       "source": "manual",
