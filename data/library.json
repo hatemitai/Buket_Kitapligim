@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T07:49:52.719Z",
+  "updatedAt": "2026-12-08T07:50:20.967Z",
   "books": [
     {
       "id": "2b0e7244-c489-4e6c-abf5-87127316060e",
@@ -625,9 +625,9 @@
       "description": "Hilde kasabasının sokaklarında paranormal hikâyeleriyle meşhur sarhoş bir adam; Sezgiler Bilim Üniversitesi`nin gizli geçitlerini ve gizemli olaylarını anlatıyordu. Bazıları onun hikâyelerine inandılar, bazılarıysa sadece şehir efsanesi olarak gördüler. Ancak hiç kimse bu paranormal hikâyelerin aslında bir suç çetesiyle bağlantılı olabileceğini beklemiyordu. \n\nGizem, gerilim, karanlıktan doğan bir aşk ve her an rengi değişen gerçekler... Gösteri başladığı andan itibaren çıt çıkmayacak. Gerilmiş ipin üzerinde yürüyen cambazdan daha tehlikelisi. Gerilmiş kaderin üzerinde yürüyen bir Akılbaz.\n\n\"Seni bu bataklıkta tanımak istemezdim sevgilim. Hele ki o bataklığın üzerinde kurulu düzeni sağlayan adam olarak karşına çıkmayı hiç istemezdim.\"",
       "publisher": "",
       "addedAt": "2026-12-04T00:00:00.000Z",
-      "source": "gorsel",
+      "source": "manual",
       "needsReview": false,
-      "cover": "assets/covers/seed-022.webp"
+      "cover": "assets/covers/custom/seed-022-1796716218256.webp"
     },
     {
       "id": "seed-023",
