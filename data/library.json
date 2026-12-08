@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T08:20:31.271Z",
+  "updatedAt": "2026-12-08T08:20:40.565Z",
   "books": [
     {
       "id": "2b0e7244-c489-4e6c-abf5-87127316060e",
@@ -389,7 +389,7 @@
       "isbn": "",
       "series": "Feveran",
       "volume": "2",
-      "status": "owned",
+      "status": "wishlist",
       "copies": 1,
       "format": "basılı",
       "shelf": "",
