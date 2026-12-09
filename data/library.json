@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-09T08:38:03.835Z",
+  "updatedAt": "2026-12-09T09:21:48.246Z",
   "books": [
     {
       "id": "c4ecdb44-7b5a-48b4-bc19-1c6036d53ca2",
@@ -19,7 +19,8 @@
       "publisher": "",
       "addedAt": "2026-12-09T08:38:03.020Z",
       "source": "manual",
-      "needsReview": false
+      "needsReview": false,
+      "cover": "assets/covers/custom/c4ecdb44-7b5a-48b4-bc19-1c6036d53ca2-1796808103572.webp"
     },
     {
       "id": "2b0e7244-c489-4e6c-abf5-87127316060e",
