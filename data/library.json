@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-09T09:21:48.246Z",
+  "updatedAt": "2026-12-09T09:26:04.622Z",
   "books": [
     {
       "id": "c4ecdb44-7b5a-48b4-bc19-1c6036d53ca2",
@@ -14,7 +14,7 @@
       "format": "basılı",
       "shelf": "",
       "notes": "",
-      "description": "",
+      "description": "1930'larda Girit'te linyit madeni işletmek isteyen, kitaplara düşkün anlatıcı (\"Patron\") ile özgür ruhlu, tutkulu ustabaşı Aleksis Zorba'nın dostluğunu anlatır",
       "favorite": false,
       "publisher": "",
       "addedAt": "2026-12-09T08:38:03.020Z",
