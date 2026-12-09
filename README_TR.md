@@ -235,3 +235,14 @@ Kod MIT lisanslıdır. Kitap kapağı görselleri ve Tai_Soft marka içeriği il
 **GitHub mevcut verilerini koruma:** Projeyi güncellerken varsa sunucuda değiştirilmiş `data/library.json` dosyanızın üzerine başlangıç katalog dosyasını **yazmayın**. Güncel `index.html`, `assets/*.js`, `assets/styles.css` ve `sw.js` dosyalarını yükleyin; katalog zaten varsa olduğu gibi bırakın. Açıklama alanı eski kayıtlar için opsiyoneldir.
 
 **Kişisel veri uyarısı:** Notlar ve açıklamalar public GitHub Pages üzerinden ziyaretçilere görünür. Ödünç alan kişinin adı, telefon numarası, adresi veya gizli kişisel notları bu alanlara yazmayın. GitHub Pages özel ziyaretçi girişi sağlamaz.
+
+
+## v2.6.1 — Sayfa başına git düğmesi
+
+- Sayfa 300 pikselden fazla aşağı kaydırıldığında **sağ alt köşede ↑** düğmesi görünür.
+- Düğmeye basıldığında sayfa yumuşak biçimde yukarı kayar. Hareket azaltma ayarı açık olan cihazlarda animasyonsuz çalışır.
+- Mobil yönetici ekranında alt menünün üzerinde, ziyaretçi ekranında sağ alt köşede konumlanır.
+- Açık bir iletişim penceresi (kitap detayları / giriş / kayıt) varken düğme gizlenir.
+- Verileri değiştirmez; yönetici ve ziyaretçi erişimleri aynen korunur.
+
+**Yalnızca güncelleme kurulumu:** `index.html`, `assets/styles.css`, yeni `assets/back-to-top.js` ve `sw.js` dosyalarını aynı yollara yükleyin. `data/library.json` ve `assets/covers/` klasörlerine dokunmayın. GitHub Pages dağıtımından sonra bir kez sayfayı yenileyin.

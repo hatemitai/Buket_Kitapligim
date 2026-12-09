@@ -22,6 +22,7 @@
   <script src="./assets/book-details.js" defer></script>
   <script src="./assets/shop.js" defer></script>
   <script src="./assets/app.js" defer></script>
+  <script src="./assets/back-to-top.js" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -147,6 +148,12 @@
   <dialog id="installDialog" class="dialog"><div class="dialog-head"><div><div class="section-kicker">PWA UYGULAMA</div><h2>Cihaza Yükle</h2></div><button class="icon-btn" data-close="installDialog" aria-label="Kapat">✕</button></div><div class="dialog-body"><p>GitHub Pages adresini açtıktan sonra uygulamayı cihaza ekleyebilirsin:</p><div class="install-instructions"><strong>Windows · Chrome / Edge</strong><p>Adres çubuğundaki yükleme simgesine veya tarayıcının <b>Uygulamayı yükle</b> seçeneğine bas.</p><strong>Android · Chrome</strong><p>Tarayıcı menüsü → <b>Uygulamayı yükle</b> / <b>Ana ekrana ekle</b>.</p><strong>iPhone · Safari</strong><p>Paylaş menüsü → <b>Ana Ekrana Ekle</b> → Ekle.</p></div><button class="btn primary" id="installPromptBtn">Yükleme Penceresini Aç</button><p class="small-note">iPhone'da sistem yükleme ekranı bu düğmeyle açılmayabilir; Safari menüsünü kullanın.</p></div></dialog>
   <dialog id="adminDialog" class="dialog"><div class="dialog-head"><div><div class="section-kicker">GITHUB YETKİLENDİRMESİ</div><h2>Yönetici Girişi</h2></div><button class="icon-btn" data-close="adminDialog" aria-label="Kapat">✕</button></div><div class="dialog-body"><p class="muted">Yalnızca GitHub depo yöneticisi kayıtları değiştirebilir. GitHub tarafından oluşturulan <b>Fine-grained personal access token</b> gereklidir. Bu bir GitHub OAuth oturumu değildir.</p><p id="repoInfo" class="repo-info"></p><label for="githubToken">GitHub erişim anahtarı (Contents: Read and write)</label><input id="githubToken" class="form-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." aria-label="GitHub erişim anahtarı"><p class="small-note">Token yalnızca <b>bu sekmenin geçici oturum depolamasında (sessionStorage)</b> en fazla 12 saat saklanır. Sayfayı yenileyince GitHub ile yeniden doğrulanır; çıkışta silinir. Kalıcı localStorage, HTML veya GitHub deposuna yazılmaz. Yalnızca kendi güvenilir cihazınızda kullanın.</p><p><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new">GitHub'da sadece bu depo için token oluştur ↗</a></p><div id="loginError" class="form-alert" role="alert" hidden></div></div><div class="dialog-footer"><button class="btn outline" data-close="adminDialog">Vazgeç</button><button class="btn primary" id="githubAuthBtn">GitHub ile Yetkilendir</button></div></dialog>
   <dialog id="scanDialog" class="dialog"><div class="dialog-head"><div><div class="section-kicker">BARKOD OKUYUCU</div><h2>ISBN Barkod Tara</h2></div><button class="icon-btn" data-close="scanDialog" aria-label="Kapat">✕</button></div><div class="dialog-body"><video id="scanVideo" playsinline muted autoplay></video><p id="scanMessage" class="muted">Kamera başlatılıyor...</p><button class="btn outline" id="stopScanBtn">Kapat</button></div></dialog>
+  <!-- Sayfa aşağı kaydırıldığında görünen, yönetici ve ziyaretçi için ortak kısayol. -->
+  <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Sayfa başına git" title="Sayfa başına git" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
   <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 </body>
 </html>

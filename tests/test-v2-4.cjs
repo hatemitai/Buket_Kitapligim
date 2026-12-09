@@ -42,6 +42,6 @@ assert.match(app,/function renderShop\(/);
 assert.match(app,/async function markReceived\(/);
 assert.match(app,/if\(!token && next!=='library'\)next='library'/);
 assert.match(css,/html:not\(\.is-admin\) \[data-admin-only\]/);
-assert.match(sw,/taisoft-kitapligim-v2-6-20261208/);
+assert.match(sw,/taisoft-kitapligim-v2-6-1-20261209/);
 assert.match(sw,/assets\/shop\.js/);
 console.log('V2.4 PASS: five retailer queries, duplicate and series warnings, no false claim on author-only, admin-only shop, wishlist delivery, offline cache.');

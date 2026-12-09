@@ -43,7 +43,7 @@ assert.match(app,/function renderFavorites\(\)/);
 assert.match(app,/let list=books\.filter\(b=>\(!!token \|\| L\.isOwned\(b\)\)/,'Guest private wishlist protection');
 assert.match(app,/typeof createImageBitmap==='function'/,'Safari image fallback');
 assert.match(css,/\.favorite-toggle\.is-favorite/);
-assert.match(sw,/taisoft-kitapligim-v2-6-20261208/);
+assert.match(sw,/taisoft-kitapligim-v2-6-1-20261209/);
 for (const match of sw.matchAll(/'\.\/([^']+)'/g)) if(match[1])assert.ok(fs.existsSync(path.join(root,match[1])),`Missing PWA asset: ${match[1]}`);
 const workflow=fs.readFileSync(path.join(root,'.github/workflows/deploy.yml'),'utf8');
 assert.match(workflow,/actions\/deploy-pages@v4/);

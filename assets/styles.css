@@ -130,3 +130,18 @@ body.dark .favorite-toggle{background:#243449;color:#b8c4d3;border-color:#657184
 body.dark .favorite-toggle.is-favorite{background:#502c40;color:#ff91ae;border-color:#a15775}
 @media(max-width:760px){.mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}.mobile-nav button{font-size:8px;min-width:0}.mobile-nav button span{font-size:20px}.favorite-toggle{top:5px;right:5px;width:33px;height:33px;font-size:21px}}
 @media(max-width:390px){.favorite-toggle{width:30px;height:30px}}
+
+
+/* v2.6.1 — Fixed, accessible back-to-top control. */
+.back-to-top{position:fixed;right:24px;bottom:26px;z-index:10;display:grid;place-items:center;width:54px;height:54px;border:0;border-radius:50%;background:#16ae98;color:#fff;box-shadow:0 8px 26px rgba(8,104,94,.34);cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease,transform .2s ease;-webkit-tap-highlight-color:transparent}
+.back-to-top[hidden]{display:none!important}
+.back-to-top:hover{background:#118d7b;transform:translateY(-3px);box-shadow:0 12px 28px rgba(8,104,94,.4)}
+.back-to-top:active{transform:translateY(0)}
+.back-to-top:focus-visible{outline:3px solid #122b40;outline-offset:4px}
+body.dark .back-to-top{background:#21baa5;color:#092c37}
+@media(max-width:760px){
+  .back-to-top{right:16px;bottom:calc(90px + env(safe-area-inset-bottom));width:49px;height:49px}
+  /* A visitor does not have the bottom navigation, so use the free corner. */
+  html:not(.is-admin) .back-to-top{bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.back-to-top{transition:none}.back-to-top:hover{transform:none}}
